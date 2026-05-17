@@ -81,7 +81,7 @@
             animation: deslizarParaBaixo 0.6s ease-out;
         }
 
-        @keyframes deslizarParaBaixo {
+        @keyframes deslizarEsquerda { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } } @keyframes deslizarParaBaixo {
             from {
                 transform: translateY(-100%);
                 opacity: 0;
@@ -1459,7 +1459,7 @@
             animation: deslizarEsquerda 0.6s ease-out both;
         }
 
-        @keyframes deslizarEsquerda {
+        @keyframes deslizarEsquerda { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } } @keyframes deslizarEsquerda {
             from {
                 transform: translateX(-30px);
                 opacity: 0;
@@ -2321,7 +2321,7 @@
         function iniciarParticulas() {
             if (typeof particlesJS !== 'undefined') {
                 particlesJS('particulas-js', {
-                    particles: { number: { value: 100, density: { enable: true, value_area: 1000 } }, color: { value: "#f8b400" }, shape: { type: "circle" }, opacity: { value: 0.3, random: true }, size: { value: 3, random: true }, line_linked: { enable: true, distance: 150, color: "#f8b400", opacity: 0.1, width: 1 }, move: { enable: true, speed: 1.5, direction: "none", random: true, straight: false, out_mode: "out", bounce: false } },
+                    particles: { number: { value: 100, density: { enable: true, value_area: 1000 } }, { id: 4, modelo: "Dodge Charger R/T 1970", marca: "Dodge", anoFabricacao: "1970", anoModelo: "1970", motor: "V8 7.0L (440 cu in)", transmissao: "Manual 4 velocidades", combustivel: "Gasolina", potencia: "375 HP", torque: "664 Nm", historia: "O Dodge Charger R/T 1970 é um dos muscle cars mais icônicos da história. Com seu design agressivo e motor V8 de 7.0 litros, o Charger foi a resposta da Dodge ao Pontiac GTO. A versão 1970 trouxe melhorias significativas no design e no desempenho, consolidando sua reputação como um verdadeiro muscle car americano.", imagem: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663385125974/aBcDeFgHiJkLmNoPqRsT.jpg" },color: { value: "#f8b400" }, shape: { type: "circle" }, opacity: { value: 0.3, random: true }, size: { value: 3, random: true }, line_linked: { enable: true, distance: 150, color: "#f8b400", opacity: 0.1, width: 1 }, move: { enable: true, speed: 1.5, direction: "none", random: true, straight: false, out_mode: "out", bounce: false } },
                     interactivity: { detect_on: "canvas", events: { onhover: { enable: true, mode: "repulse" }, onclick: { enable: true, mode: "push" } } },
                     retina_detect: true
                 });
@@ -2401,7 +2401,7 @@
             carrosPaginados.forEach(car => {
                 const favoritado = favoritosCarros.includes(car.id);
                 const cartao = document.createElement('div'); cartao.className = 'cartao-carro animate__animated animate__fadeIn'; cartao.style.animationDelay = `${Math.random() * 0.3}s`;
-                cartao.innerHTML = `<div class="imagem-carro"><img src="${car.imagem}" alt="${car.modelo}" loading="lazy"></div><div class="info-carro"><div class="cabecalho-carro"><h3 class="modelo-carro">${car.modelo}</h3><span class="ano-carro">${car.anoFabricacao}</span></div><p class="marca-carro">${car.marca}</p><p class="descricao-carro">${car.historia.substring(0, 160)}...</p><div class="acoes-carro"><button class="botao-detalhes" data-car-id="${car.id}">Ver Detalhes</button><button class="botao-favorito ${favoritado ? 'favoritado' : ''}" data-car-id="${car.id}" ${!usuarioAtual ? 'disabled title="Faça login para favoritar"' : ''}><i class="fas fa-heart"></i></button></div
+                cartao.innerHTML = `<div class="imagem-carro"><img src="${car.imagem}" alt="${car.modelo}" loading="lazy"></div><div class="info-carro"><div class="cabecalho-carro"><h3 class="modelo-carro">${car.modelo}</h3><span class="ano-carro">${car.anoFabricacao}</span></div><p class="marca-carro">${car.marca}</p><p class="descricao-carro">${car.historia.substring(0, 160)}...</p><div class="acoes-carro"><button class="botao-detalhes" data-car-id="${car.id}">Ver Detalhes</button><button class="botao-favorito ${favoritado ? 'favoritado' : ''}" data-car-id="${car.id}" ${!usuarioAtual ? 'disabled title="Faça login para favoritar"' : ''}><i class="fas fa-heart"></i></button></div></div>
                 containerCarros.appendChild(cartao);
             });
             renderizarPaginacao(totalPaginas); adicionarEventosCartoesCarro();
@@ -2483,7 +2483,7 @@
             notificacao.style.cssText = `position: fixed; top: 120px; right: 20px; background: ${tipo === 'sucesso' ? 'linear-gradient(135deg, #2ecc71, #27ae60)' : 'linear-gradient(135deg, var(--primaria), var(--primaria-escura))'}; color: ${tipo === 'sucesso' ? 'white' : '#121212'}; padding: 18px 25px; border-radius: var(--borda-arredondada-pequena); z-index: 3000; font-weight: 500; box-shadow: var(--sombra); animation: deslizarEntrada 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); max-width: 400px; border-left: 4px solid ${tipo === 'sucesso' ? '#27ae60' : 'var(--primaria-escura)'}; font-family: 'Montserrat', sans-serif;`;
             document.body.appendChild(notificacao);
             setTimeout(() => { notificacao.style.animation = 'deslizarSaida 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)'; setTimeout(() => document.body.removeChild(notificacao), 400); }, 4000);
-            if (!document.querySelector('#estilos-notificacao')) { const estilo = document.createElement('style'); estilo.id = 'estilos-notificacao'; estilo.textContent = `@keyframes deslizarEntrada { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } } @keyframes deslizarSaida { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%); opacity: 0; } }`; document.head.appendChild(estilo); }
+            if (!document.querySelector('#estilos-notificacao')) { const estilo = document.createElement('style'); estilo.id = 'estilos-notificacao'; estilo.textContent = `@keyframes deslizarEsquerda { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } } @keyframes deslizarEntrada { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } } @keyframes deslizarEsquerda { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } } @keyframes deslizarSaida { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%); opacity: 0; } }`; document.head.appendChild(estilo); }
         }
     </script>
 </body>
