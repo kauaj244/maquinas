@@ -1,9 +1,12 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#0A0A0A">
+    <meta name="description"
+        content="Máquinas Icônicas - Coleção exclusiva dos carros mais marcantes da história automotiva">
     <title>Máquinas Icônicas - Carros Clássicos</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link
@@ -36,7 +39,11 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
         }
 
         body {
@@ -46,6 +53,10 @@
             overflow-x: hidden;
             position: relative;
             transition: background-color 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         #particulas-js {
@@ -68,11 +79,11 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: var(--sombra);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             border-bottom: 1px solid rgba(248, 180, 0, 0.2);
-            transition: var(--transicao-suave);
+            transition: all 0.4s ease;
             animation: deslizarParaBaixo 0.6s ease-out;
         }
 
@@ -152,8 +163,86 @@
             background-clip: text;
         }
 
-        .menu-hamburguer {
+        .secao-usuario {
             display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar-usuario {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primaria) 0%, var(--primaria-escura) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #121212;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 4px 10px rgba(248, 180, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            animation: brilhar 3s infinite;
+        }
+
+        @keyframes brilhar {
+
+            0%,
+            100% {
+                box-shadow: 0 4px 10px rgba(248, 180, 0, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 8px 20px rgba(248, 180, 0, 0.6);
+            }
+        }
+
+        .avatar-usuario:hover {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .botao-autenticacao {
+            background: linear-gradient(135deg, var(--primaria) 0%, var(--primaria-escura) 100%);
+            color: #121212;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 4px 12px rgba(248, 180, 0, 0.3);
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .botao-autenticacao::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .botao-autenticacao:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .botao-autenticacao:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(248, 180, 0, 0.5);
+        }
+
+        .menu-hamburguer {
+            display: none;
             flex-direction: column;
             justify-content: space-between;
             width: 30px;
@@ -164,7 +253,7 @@
             background: none;
             border: none;
             padding: 0;
-            transition: var(--transicao-suave);
+            transition: all 0.4s ease;
         }
 
         .menu-hamburguer:hover {
@@ -225,14 +314,18 @@
             top: 0;
             right: -100%;
             width: 380px;
-            height: 100%;
+            max-width: 90vw;
+            height: 100vh;
             background: linear-gradient(165deg, var(--fundo-secundario) 0%, #151515 100%);
             z-index: 1002;
             padding: 100px 1.5rem 2rem;
             overflow-y: auto;
+            overflow-x: hidden;
             transition: all 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.5);
-            border-left: 1px solid rgba(248, 180, 0, 0.1);
+            box-shadow: -15px 0 50px rgba(0, 0, 0, 0.7);
+            border-left: 2px solid rgba(248, 180, 0, 0.15);
+            display: flex;
+            flex-direction: column;
         }
 
         .menu-lateral.ativo {
@@ -240,27 +333,33 @@
         }
 
         .menu-lateral::-webkit-scrollbar {
-            width: 6px;
+            width: 5px;
         }
 
         .menu-lateral::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.02);
         }
 
         .menu-lateral::-webkit-scrollbar-thumb {
             background: var(--primaria);
-            border-radius: 3px;
+            border-radius: 10px;
+            transition: background 0.3s ease;
+        }
+
+        .menu-lateral::-webkit-scrollbar-thumb:hover {
+            background: var(--primaria-clara);
         }
 
         .info-usuario {
-            padding: 1.8rem;
-            background: linear-gradient(135deg, rgba(248, 180, 0, 0.1) 0%, rgba(248, 180, 0, 0.05) 100%);
-            border-radius: var(--borda-arredondada);
+            padding: 1.5rem;
+            background: rgba(248, 180, 0, 0.05);
+            border-radius: 16px;
             margin-bottom: 2rem;
-            border: 1px solid rgba(248, 180, 0, 0.2);
+            border: 1px solid rgba(248, 180, 0, 0.12);
             opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.5s ease, transform 0.5s ease;
+            transform: translateY(20px);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-align: center;
         }
 
         .menu-lateral.ativo .info-usuario {
@@ -270,18 +369,19 @@
         }
 
         .info-usuario .avatar-usuario {
-            width: 70px;
-            height: 70px;
+            width: 80px;
+            height: 80px;
             border-radius: 50%;
             background: linear-gradient(135deg, var(--primaria) 0%, var(--primaria-escura) 100%);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 1.2rem;
+            margin: 0 auto 1rem;
             color: #121212;
             font-weight: bold;
-            font-size: 1.5rem;
-            box-shadow: 0 5px 15px rgba(248, 180, 0, 0.3);
+            font-size: 2rem;
+            box-shadow: 0 8px 20px rgba(248, 180, 0, 0.35);
+            border: 3px solid rgba(248, 180, 0, 0.2);
             animation: flutuar 3s infinite ease-in-out;
         }
 
@@ -298,28 +398,30 @@
         }
 
         .nome-usuario {
-            font-size: 1.4rem;
+            font-size: 1.3rem;
             font-weight: 700;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.3rem;
             color: var(--texto-claro);
             font-family: 'Montserrat', sans-serif;
         }
 
         .email-usuario {
             color: var(--texto-cinza);
-            font-size: 0.95rem;
+            font-size: 0.9rem;
+            line-height: 1.4;
         }
 
         .menu-nav {
             list-style: none;
             margin-bottom: 2rem;
+            flex-grow: 1;
         }
 
         .menu-nav li {
-            margin-bottom: 0.7rem;
+            margin-bottom: 0.8rem;
             opacity: 0;
-            transform: translateX(50px);
-            transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform: translateX(30px);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         .menu-lateral.ativo .menu-nav li {
@@ -328,23 +430,23 @@
         }
 
         .menu-lateral.ativo .menu-nav li:nth-child(1) {
-            transition-delay: 0.1s;
+            transition-delay: 0.4s;
         }
 
         .menu-lateral.ativo .menu-nav li:nth-child(2) {
-            transition-delay: 0.15s;
+            transition-delay: 0.45s;
         }
 
         .menu-lateral.ativo .menu-nav li:nth-child(3) {
-            transition-delay: 0.2s;
+            transition-delay: 0.5s;
         }
 
         .menu-lateral.ativo .menu-nav li:nth-child(4) {
-            transition-delay: 0.25s;
+            transition-delay: 0.55s;
         }
 
         .menu-lateral.ativo .menu-nav li:nth-child(5) {
-            transition-delay: 0.3s;
+            transition-delay: 0.6s;
         }
 
         .menu-nav a {
@@ -354,14 +456,12 @@
             font-weight: 500;
             display: flex;
             align-items: center;
-            justify-content: space-between;
             padding: 1rem 1.2rem;
-            border-radius: var(--borda-arredondada-pequena);
-            transition: var(--transicao-suave);
-            position: relative;
-            overflow: hidden;
-            border: 1px solid transparent;
+            border-radius: 12px;
+            transition: all 0.3s ease;
             background: rgba(255, 255, 255, 0.03);
+            border: 1px solid transparent;
+            position: relative;
         }
 
         .menu-nav a::before {
@@ -370,10 +470,11 @@
             left: 0;
             top: 0;
             height: 100%;
-            width: 4px;
+            width: 3px;
             background: linear-gradient(to bottom, var(--primaria), var(--primaria-clara));
             opacity: 0;
             transition: opacity 0.3s ease;
+            border-radius: 0 3px 3px 0;
         }
 
         .menu-nav a:hover::before,
@@ -384,62 +485,63 @@
         .menu-nav a:hover,
         .menu-nav a.ativo {
             color: var(--texto-claro);
-            transform: translateX(10px);
-            background: rgba(255, 255, 255, 0.05);
-            border-color: rgba(248, 180, 0, 0.2);
+            background: rgba(248, 180, 0, 0.1);
+            border-color: rgba(248, 180, 0, 0.3);
+            transform: translateX(5px);
         }
 
         .menu-nav i {
             margin-right: 15px;
             font-size: 1.2rem;
-            width: 24px;
+            width: 25px;
             text-align: center;
-            color: var(--primaria-clara);
-            transition: var(--transicao);
+            color: var(--primaria);
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
         }
 
         .menu-nav a:hover i {
-            transform: scale(1.2);
+            transform: scale(1.15);
+        }
+
+        .menu-nav a .seta-submenu {
+            margin-left: auto;
+            margin-right: 0;
+            font-size: 0.9rem;
+            transition: transform 0.4s ease;
         }
 
         .catalogo-submenu {
             max-height: 0;
             overflow: hidden;
-            transition: max-height 0.7s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
             margin-left: 1.5rem;
             border-left: 2px solid rgba(248, 180, 0, 0.2);
             padding-left: 0.5rem;
             margin-top: 0.5rem;
+            list-style: none;
         }
 
         .catalogo-submenu.expandido {
-            max-height: 500px;
+            max-height: 800px;
+            margin-bottom: 1rem;
         }
 
         .catalogo-submenu li {
-            margin-bottom: 0.5rem;
-            opacity: 0;
-            transform: translateX(30px);
-            transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        .catalogo-submenu.expandido li {
-            opacity: 1;
-            transform: translateX(0);
+            margin-bottom: 0.4rem;
         }
 
         .catalogo-submenu a {
-            font-size: 1rem;
-            padding: 0.8rem 1rem;
-            display: flex;
-            align-items: center;
-            color: var(--texto-cinza);
-            background: rgba(255, 255, 255, 0.02);
+            font-size: 0.95rem;
+            padding: 0.7rem 1rem;
+            background: transparent;
+            border: none;
+            transition: all 0.3s ease;
         }
 
         .catalogo-submenu a:hover {
-            color: var(--primaria);
-            background: rgba(248, 180, 0, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateX(5px);
         }
 
         .catalogo-submenu a i {
@@ -448,147 +550,46 @@
             width: 20px;
         }
 
-        .seta-submenu {
-            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-            color: var(--texto-cinza);
-        }
-
         .seta-submenu.girada {
             transform: rotate(180deg);
-            color: var(--primaria);
-        }
-
-        .secao-usuario {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .avatar-usuario {
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--primaria) 0%, var(--primaria-escura) 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #121212;
-            font-weight: bold;
-            cursor: pointer;
-            transition: var(--transicao);
-            box-shadow: 0 4px 10px rgba(248, 180, 0, 0.3);
-            border: 2px solid rgba(255, 255, 255, 0.1);
-            animation: brilhar 3s infinite;
-        }
-
-        @keyframes brilhar {
-
-            0%,
-            100% {
-                box-shadow: 0 4px 10px rgba(248, 180, 0, 0.3);
-            }
-
-            50% {
-                box-shadow: 0 8px 20px rgba(248, 180, 0, 0.6);
-            }
-        }
-
-        .avatar-usuario:hover {
-            transform: scale(1.15) rotate(5deg);
-        }
-
-        .botao-autenticacao {
-            background: linear-gradient(135deg, var(--primaria) 0%, var(--primaria-escura) 100%);
-            color: #121212;
-            border: none;
-            padding: 0.7rem 1.5rem;
-            border-radius: var(--borda-arredondada-pequena);
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transicao);
-            box-shadow: 0 4px 12px rgba(248, 180, 0, 0.3);
-            font-family: 'Montserrat', sans-serif;
-            letter-spacing: 0.5px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .botao-autenticacao::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.3);
-            transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
-        }
-
-        .botao-autenticacao:hover::before {
-            width: 300px;
-            height: 300px;
-        }
-
-        .botao-autenticacao:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 30px rgba(248, 180, 0, 0.5);
         }
 
         .botao-login-menu {
             display: block;
             width: 100%;
-            background: linear-gradient(135deg, var(--primaria) 0%, var(--primaria-clara) 100%);
+            background: linear-gradient(135deg, var(--primaria) 0%, var(--primaria-escura) 100%);
             color: #121212;
             border: none;
-            padding: 1rem;
-            border-radius: var(--borda-arredondada-pequena);
-            font-weight: 600;
+            padding: 1.1rem;
+            border-radius: 12px;
+            font-weight: 700;
             font-size: 1.1rem;
             cursor: pointer;
-            transition: var(--transicao);
-            margin-top: 1rem;
+            transition: all 0.4s ease;
+            margin-top: auto;
             text-align: center;
             text-decoration: none;
             font-family: 'Montserrat', sans-serif;
             letter-spacing: 0.5px;
-            box-shadow: 0 5px 15px rgba(248, 180, 0, 0.3);
+            box-shadow: 0 10px 20px rgba(248, 180, 0, 0.2);
             opacity: 0;
-            transform: translateY(30px);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .botao-login-menu::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-            transition: left 0.5s ease;
-        }
-
-        .botao-login-menu:hover::before {
-            left: 100%;
+            transform: translateY(20px);
         }
 
         .menu-lateral.ativo .botao-login-menu {
             opacity: 1;
             transform: translateY(0);
-            transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-            transition-delay: 0.5s;
+            transition-delay: 0.7s;
         }
 
         .botao-login-menu:hover {
-            transform: translateY(-5px) scale(1.02);
-            box-shadow: 0 12px 30px rgba(248, 180, 0, 0.5);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(248, 180, 0, 0.4);
+            filter: brightness(1.1);
         }
 
         .hero {
-            height: 95vh;
+            min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -678,11 +679,11 @@
             color: #121212;
             border: none;
             padding: 1.2rem 3rem;
-            border-radius: var(--borda-arredondada-pequena);
+            border-radius: 8px;
             font-weight: 700;
             font-size: 1.2rem;
             cursor: pointer;
-            transition: var(--transicao);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
             display: inline-block;
             text-decoration: none;
             font-family: 'Montserrat', sans-serif;
@@ -743,18 +744,20 @@
             text-align: center;
             position: relative;
             padding: 2rem;
-            border-radius: var(--borda-arredondada);
+            border-radius: 12px;
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(248, 180, 0, 0.1);
             min-width: 200px;
-            transition: var(--transicao);
+            flex: 1;
+            max-width: 300px;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
             animation: flutuar 4s infinite ease-in-out;
         }
 
         .contador-item:hover {
             transform: translateY(-15px) scale(1.05);
             border-color: rgba(248, 180, 0, 0.4);
-            box-shadow: var(--sombra);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
         }
 
         .contador-numero {
@@ -826,8 +829,8 @@
             max-width: 1300px;
             margin: 0 auto;
             overflow: hidden;
-            border-radius: var(--borda-arredondada);
-            box-shadow: var(--sombra-pesada);
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
         }
 
         .carrossel-trilha {
@@ -840,7 +843,7 @@
             position: relative;
             overflow: hidden;
             cursor: pointer;
-            transition: var(--transicao-suave);
+            transition: all 0.4s ease;
         }
 
         .carrossel-slide:hover {
@@ -902,7 +905,7 @@
             border-radius: 50%;
             font-size: 1.5rem;
             cursor: pointer;
-            transition: var(--transicao);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
             z-index: 10;
             display: flex;
             align-items: center;
@@ -939,7 +942,7 @@
             border-radius: 50%;
             background-color: var(--fundo-terciario);
             cursor: pointer;
-            transition: var(--transicao);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
             border: 2px solid transparent;
         }
 
@@ -980,10 +983,10 @@
 
         .cartao-carro {
             background: linear-gradient(145deg, var(--fundo-secundario) 0%, #1E1E1E 100%);
-            border-radius: var(--borda-arredondada);
+            border-radius: 12px;
             overflow: hidden;
-            box-shadow: var(--sombra-leve);
-            transition: var(--transicao);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
             position: relative;
             border: 1px solid rgba(255, 255, 255, 0.05);
             animation: aparecerEscala 0.6s ease-out;
@@ -1003,7 +1006,7 @@
 
         .cartao-carro:hover {
             transform: translateY(-20px) scale(1.02);
-            box-shadow: var(--sombra-pesada);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
             border-color: rgba(248, 180, 0, 0.3);
         }
 
@@ -1027,7 +1030,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: var(--transicao);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         .cartao-carro:hover .imagem-carro img {
@@ -1043,6 +1046,8 @@
             justify-content: space-between;
             align-items: flex-start;
             margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
         }
 
         .modelo-carro {
@@ -1051,6 +1056,8 @@
             color: var(--texto-claro);
             font-family: 'Montserrat', sans-serif;
             line-height: 1.2;
+            flex: 1;
+            min-width: 200px;
         }
 
         .ano-carro {
@@ -1098,6 +1105,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
         }
 
         .botao-detalhes {
@@ -1105,10 +1114,10 @@
             color: var(--primaria);
             border: 2px solid var(--primaria);
             padding: 0.7rem 1.8rem;
-            border-radius: var(--borda-arredondada-pequena);
+            border-radius: 8px;
             font-weight: 600;
             cursor: pointer;
-            transition: var(--transicao);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
             font-family: 'Montserrat', sans-serif;
             position: relative;
             overflow: hidden;
@@ -1142,7 +1151,7 @@
             color: var(--texto-cinza);
             font-size: 1.5rem;
             cursor: pointer;
-            transition: var(--transicao);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
             width: 45px;
             height: 45px;
             border-radius: 50%;
@@ -1150,6 +1159,7 @@
             align-items: center;
             justify-content: center;
             background: rgba(255, 255, 255, 0.05);
+            flex-shrink: 0;
         }
 
         .botao-favorito:hover,
@@ -1189,6 +1199,7 @@
             align-items: center;
             margin-top: 4rem;
             gap: 1rem;
+            flex-wrap: wrap;
         }
 
         .botao-pagina {
@@ -1197,10 +1208,10 @@
             border: 1px solid rgba(255, 255, 255, 0.1);
             width: 45px;
             height: 45px;
-            border-radius: var(--borda-arredondada-pequena);
+            border-radius: 8px;
             font-weight: 600;
             cursor: pointer;
-            transition: var(--transicao);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1231,10 +1242,10 @@
         .cartao-depoimento {
             background: linear-gradient(145deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
             padding: 2.5rem;
-            border-radius: var(--borda-arredondada);
-            box-shadow: var(--sombra-leve);
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
             border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: var(--transicao);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
             position: relative;
             overflow: hidden;
         }
@@ -1253,7 +1264,7 @@
         .cartao-depoimento:hover {
             transform: translateY(-15px) scale(1.02);
             border-color: rgba(248, 180, 0, 0.3);
-            box-shadow: var(--sombra);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
         }
 
         .texto-depoimento {
@@ -1283,6 +1294,7 @@
             color: #121212;
             font-weight: bold;
             font-size: 1.2rem;
+            flex-shrink: 0;
             box-shadow: 0 4px 10px rgba(248, 180, 0, 0.3);
         }
 
@@ -1324,7 +1336,7 @@
 
         .modal-carro-conteudo {
             background: linear-gradient(145deg, var(--fundo-secundario) 0%, #1A1A1A 100%);
-            border-radius: var(--borda-arredondada);
+            border-radius: 12px;
             width: 90%;
             max-width: 900px;
             max-height: 90vh;
@@ -1333,7 +1345,7 @@
             transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
             position: relative;
             border: 1px solid rgba(248, 180, 0, 0.2);
-            box-shadow: var(--sombra-pesada);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
         }
 
         .modal-carro.mostrar .modal-carro-conteudo {
@@ -1350,7 +1362,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-radius: var(--borda-arredondada) var(--borda-arredondada) 0 0;
+            border-radius: 12px 12px 0 0;
+            gap: 1rem;
         }
 
         .botao-fechar-modal {
@@ -1365,11 +1378,12 @@
             align-items: center;
             justify-content: center;
             border-radius: 50%;
-            transition: var(--transicao);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
             z-index: 10;
             backdrop-filter: blur(5px);
             -webkit-backdrop-filter: blur(5px);
             border: 1px solid rgba(255, 255, 255, 0.1);
+            flex-shrink: 0;
         }
 
         .botao-fechar-modal:hover {
@@ -1437,10 +1451,10 @@
 
         .detalhe-item {
             background: rgba(255, 255, 255, 0.03);
-            padding: 1.2rem 1.2rem;
-            border-radius: var(--borda-arredondada-pequena);
+            padding: 1.2rem;
+            border-radius: 8px;
             border-left: 3px solid var(--primaria);
-            transition: var(--transicao);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
             animation: deslizarEsquerda 0.6s ease-out both;
         }
 
@@ -1511,12 +1525,12 @@
         }
 
         .historia-secao {
-            padding: 1.5rem 1.5rem 2rem 1.5rem;
+            padding: 1.5rem;
             background: rgba(0, 0, 0, 0.2);
             border-top: 1px solid rgba(248, 180, 0, 0.1);
             border-bottom: 1px solid rgba(248, 180, 0, 0.1);
             margin: 0 1.5rem 1.5rem 1.5rem;
-            border-radius: var(--borda-arredondada);
+            border-radius: 12px;
         }
 
         .historia-titulo {
@@ -1540,6 +1554,7 @@
             display: flex;
             gap: 1rem;
             padding: 0 1.5rem 2rem 1.5rem;
+            flex-wrap: wrap;
         }
 
         .modal-botao-favorito {
@@ -1547,12 +1562,13 @@
             color: var(--texto-claro);
             border: 2px solid var(--primaria);
             padding: 1rem 2rem;
-            border-radius: var(--borda-arredondada-pequena);
+            border-radius: 8px;
             font-weight: 600;
             cursor: pointer;
-            transition: var(--transicao);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
             font-family: 'Montserrat', sans-serif;
             flex: 2;
+            min-width: 200px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1561,7 +1577,7 @@
 
         .modal-botao-favorito i {
             font-size: 1.2rem;
-            transition: var(--transicao);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         .modal-botao-favorito.favoritado {
@@ -1582,12 +1598,13 @@
             color: var(--texto-claro);
             border: 1px solid rgba(255, 255, 255, 0.2);
             padding: 1rem 2rem;
-            border-radius: var(--borda-arredondada-pequena);
+            border-radius: 8px;
             font-weight: 600;
             cursor: pointer;
-            transition: var(--transicao);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
             font-family: 'Montserrat', sans-serif;
             flex: 1;
+            min-width: 120px;
         }
 
         .modal-botao-fechar:hover {
@@ -1615,7 +1632,7 @@
             font-weight: 600;
             font-size: 1.1rem;
             cursor: pointer;
-            transition: var(--transicao-suave);
+            transition: all 0.4s ease;
             position: relative;
             font-family: 'Montserrat', sans-serif;
         }
@@ -1656,10 +1673,10 @@
             padding: 1rem 1.2rem;
             background-color: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: var(--borda-arredondada-pequena);
+            border-radius: 8px;
             color: var(--texto-claro);
             font-size: 1rem;
-            transition: var(--transicao-suave);
+            transition: all 0.4s ease;
         }
 
         .grupo-formulario input:focus {
@@ -1674,11 +1691,11 @@
             color: #121212;
             border: none;
             padding: 1.2rem;
-            border-radius: var(--borda-arredondada-pequena);
+            border-radius: 8px;
             font-weight: 600;
             font-size: 1.1rem;
             cursor: pointer;
-            transition: var(--transicao);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
             margin-top: 1rem;
             font-family: 'Montserrat', sans-serif;
             letter-spacing: 0.5px;
@@ -1693,7 +1710,7 @@
         .mensagem-autenticacao {
             margin-top: 1.5rem;
             padding: 1rem;
-            border-radius: var(--borda-arredondada-pequena);
+            border-radius: 8px;
             text-align: center;
             font-weight: 500;
             border: 1px solid transparent;
@@ -1763,7 +1780,7 @@
         .rodape-links a {
             color: var(--texto-cinza);
             text-decoration: none;
-            transition: var(--transicao-suave);
+            transition: all 0.4s ease;
             font-weight: 500;
             position: relative;
             padding: 0.5rem 0;
@@ -1792,12 +1809,14 @@
             display: flex;
             gap: 2rem;
             margin-bottom: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
         }
 
         .icones-sociais a {
             color: var(--texto-claro);
             font-size: 1.8rem;
-            transition: var(--transicao);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
             width: 50px;
             height: 50px;
             border-radius: 50%;
@@ -1836,6 +1855,14 @@
         }
 
         @media (max-width: 992px) {
+            .menu-hamburguer {
+                display: flex;
+            }
+
+            .secao-usuario {
+                display: none;
+            }
+
             .hero h1 {
                 font-size: 3rem;
             }
@@ -1857,8 +1884,8 @@
                 gap: 2rem;
             }
 
-            .menu-lateral {
-                width: 350px;
+            .carrossel-slide img {
+                height: 450px;
             }
 
             .modal-imagem-container {
@@ -1868,6 +1895,10 @@
             .modal-titulo {
                 font-size: 2rem;
             }
+
+            .contador-container {
+                gap: 2rem;
+            }
         }
 
         @media (max-width: 768px) {
@@ -1876,7 +1907,7 @@
             }
 
             .hero {
-                height: 85vh;
+                min-height: 85vh;
                 margin-top: 70px;
             }
 
@@ -1885,11 +1916,19 @@
             }
 
             .carrossel-slide img {
-                height: 450px;
+                height: 350px;
             }
 
             .carrossel-legenda {
                 padding: 2rem;
+            }
+
+            .carrossel-legenda h3 {
+                font-size: 1.8rem;
+            }
+
+            .carrossel-legenda p {
+                font-size: 1rem;
             }
 
             .carros-container {
@@ -1907,8 +1946,19 @@
             }
 
             .menu-lateral {
-                width: 320px;
-                padding: 90px 1.2rem 1.5rem;
+                width: 85vw;
+                max-width: 85vw;
+                padding: 90px 1.5rem 2rem;
+            }
+
+            .info-usuario {
+                text-align: center;
+                padding: 1.5rem;
+            }
+
+            .menu-nav a {
+                font-size: 1rem;
+                padding: 0.9rem 1rem;
             }
 
             .modal-carro-conteudo {
@@ -1920,8 +1970,35 @@
                 height: 280px;
             }
 
+            .modal-titulo {
+                font-size: 1.6rem;
+            }
+
             .modal-acoes {
                 flex-direction: column;
+            }
+
+            .modal-botao-favorito,
+            .modal-botao-fechar {
+                width: 100%;
+            }
+
+            .depoimentos-container {
+                grid-template-columns: 1fr;
+            }
+
+            .botao-carrossel {
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+            }
+
+            .botao-anterior {
+                left: 15px;
+            }
+
+            .botao-proximo {
+                right: 15px;
             }
         }
 
@@ -1930,22 +2007,35 @@
                 font-size: 2.2rem;
             }
 
+            .hero p {
+                font-size: 1rem;
+            }
+
             .titulo-secao {
                 font-size: 1.8rem;
             }
 
             .carrossel-slide img {
-                height: 350px;
+                height: 300px;
+            }
+
+            .carrossel-legenda h3 {
+                font-size: 1.5rem;
             }
 
             .contador-container {
                 flex-direction: column;
                 align-items: center;
+                gap: 1.5rem;
             }
 
             .contador-item {
                 width: 100%;
                 max-width: 250px;
+            }
+
+            .contador-numero {
+                font-size: 2.5rem;
             }
 
             .menu-lateral {
@@ -1957,9 +2047,124 @@
                 height: 220px;
             }
 
+            .modal-titulo {
+                font-size: 1.4rem;
+            }
+
             .rodape-links {
                 flex-direction: column;
                 gap: 1rem;
+                align-items: center;
+            }
+
+            .icones-sociais {
+                gap: 1rem;
+            }
+
+            .icones-sociais a {
+                width: 40px;
+                height: 40px;
+                font-size: 1.3rem;
+            }
+
+            .rodape-logo {
+                font-size: 1.8rem;
+            }
+
+            .acoes-carro {
+                flex-direction: column;
+            }
+
+            .botao-detalhes {
+                width: 100%;
+                text-align: center;
+            }
+
+            .botao-favorito {
+                align-self: center;
+            }
+
+            .cabecalho-carro {
+                flex-direction: column;
+            }
+
+            .modelo-carro {
+                font-size: 1.3rem;
+            }
+
+            .imagem-carro {
+                height: 200px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero p {
+                font-size: 0.9rem;
+            }
+
+            .botao-cta {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+            }
+
+            .carrossel-slide img {
+                height: 250px;
+            }
+
+            .carrossel-legenda {
+                padding: 1.5rem;
+            }
+
+            .carrossel-legenda h3 {
+                font-size: 1.2rem;
+            }
+
+            .carrossel-legenda p {
+                font-size: 0.9rem;
+            }
+
+            .contador-numero {
+                font-size: 2rem;
+            }
+
+            .contador-rotulo {
+                font-size: 0.9rem;
+            }
+
+            .botao-carrossel {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+
+            .botao-anterior {
+                left: 10px;
+            }
+
+            .botao-proximo {
+                right: 10px;
+            }
+
+            .modal-cabecalho {
+                padding: 1rem;
+            }
+
+            .modal-detalhes-grade {
+                grid-template-columns: 1fr;
+            }
+
+            .paginacao {
+                gap: 0.5rem;
+            }
+
+            .botao-pagina {
+                width: 35px;
+                height: 35px;
+                font-size: 0.9rem;
             }
         }
 
@@ -2039,9 +2244,19 @@
                                     class="fas fa-car"></i><span>Lamborghini</span></a></li>
                         <li><a href="#" class="link-marca-catalogo" data-filtro="BMW"><i
                                     class="fas fa-car"></i><span>BMW</span></a></li>
+                        <li><a href="#" class="link-marca-catalogo" data-filtro="Shelby"><i
+                                    class="fas fa-car"></i><span>Shelby</span></a></li>
+                        <li><a href="#" class="link-marca-catalogo" data-filtro="Toyota"><i
+                                    class="fas fa-car"></i><span>Toyota</span></a></li>
+                        <li><a href="#" class="link-marca-catalogo" data-filtro="Lancia"><i
+                                    class="fas fa-car"></i><span>Lancia</span></a></li>
+                        <li><a href="#" class="link-marca-catalogo" data-filtro="Audi"><i
+                                    class="fas fa-car"></i><span>Audi</span></a></li>
+                        <li><a href="#" class="link-marca-catalogo" data-filtro="De Tomaso"><i
+                                    class="fas fa-car"></i><span>De Tomaso</span></a></li>
                         <li><a href="#" class="link-marca-catalogo" data-filtro="favoritos" id="favoritosMobile"><i
                                     class="fas fa-heart"></i><span>Meus Favoritos</span></a></li>
-                       </ul>
+                    </ul>
                 </li>
                 <li><a href="#depoimentos" class="link-menu" data-secao="depoimentos"><i
                             class="fas fa-comment"></i><span>Depoimentos</span></a></li>
@@ -2049,7 +2264,7 @@
                             class="fas fa-info-circle"></i><span>Sobre</span></a></li>
             </ul>
 
-            <button class="botao-login-menu" id="botaoLoginMenu"><i class="fas fa-sign-in-alt"></i> entrar /
+            <button class="botao-login-menu" id="botaoLoginMenu"><i class="fas fa-sign-in-alt"></i> Entrar /
                 Registrar</button>
         </div>
     </header>
@@ -2152,17 +2367,17 @@
                 <a href="#" id="termosServico">Termos de Serviço</a>
             </div>
             <div class="icones-sociais">
-                <a href="#"><i class="fab fa-facebook-f"></i></a>
-                <a href="#"><i class="fab fa-twitter"></i></a>
-                <a href="#"><i class="fab fa-instagram"></i></a>
-                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
             </div>
-            <div class="direitos-autorais">&copy; 2023 Máquinas Icônicas. Todos os direitos reservados. | Design moderno
+            <div class="direitos-autorais">&copy; 2024 Máquinas Icônicas. Todos os direitos reservados. | Design moderno
                 e responsivo</div>
         </div>
     </footer>
 
-    <div class="modal-carro" id="modalCarro">
+    <div class="modal-carro" id="modalCarro" role="dialog" aria-modal="true" aria-labelledby="tituloModalCarro">
         <div class="modal-carro-conteudo">
             <div class="modal-cabecalho">
                 <h3 class="modal-titulo" id="tituloModalCarro"></h3>
@@ -2172,11 +2387,13 @@
         </div>
     </div>
 
-    <div class="modal-carro modal-autenticacao" id="modalAutenticacao">
+    <div class="modal-carro modal-autenticacao" id="modalAutenticacao" role="dialog" aria-modal="true"
+        aria-labelledby="tituloModalAutenticacao">
         <div class="modal-carro-conteudo">
             <div class="modal-cabecalho">
-                <h3 class="modal-titulo">Autenticação</h3>
-                <button class="botao-fechar-modal" id="fecharModalAutenticacao">&times;</button>
+                <h3 class="modal-titulo" id="tituloModalAutenticacao">Autenticação</h3>
+                <button class="botao-fechar-modal" id="fecharModalAutenticacao"
+                    aria-label="Fechar modal">&times;</button>
             </div>
             <div class="abas-autenticacao">
                 <button class="aba-autenticacao ativa" id="abaLogin">Login</button>
@@ -2185,21 +2402,21 @@
             <div class="formulario-autenticacao">
                 <form id="formularioLogin">
                     <div class="grupo-formulario"><label for="emailLogin">E-mail</label><input type="email"
-                            id="emailLogin" required></div>
+                            id="emailLogin" required autocomplete="email"></div>
                     <div class="grupo-formulario"><label for="senhaLogin">Senha</label><input type="password"
-                            id="senhaLogin" required></div>
+                            id="senhaLogin" required autocomplete="current-password"></div>
                     <button type="submit" class="botao-enviar-autenticacao">Entrar</button>
                     <div class="mensagem-autenticacao" id="mensagemLogin"></div>
                 </form>
                 <form id="formularioRegistro" style="display: none;">
                     <div class="grupo-formulario"><label for="nomeRegistro">Nome</label><input type="text"
-                            id="nomeRegistro" required></div>
+                            id="nomeRegistro" required autocomplete="name"></div>
                     <div class="grupo-formulario"><label for="emailRegistro">E-mail</label><input type="email"
-                            id="emailRegistro" required></div>
+                            id="emailRegistro" required autocomplete="email"></div>
                     <div class="grupo-formulario"><label for="senhaRegistro">Senha</label><input type="password"
-                            id="senhaRegistro" required></div>
+                            id="senhaRegistro" required autocomplete="new-password"></div>
                     <div class="grupo-formulario"><label for="confirmarSenhaRegistro">Confirmar Senha</label><input
-                            type="password" id="confirmarSenhaRegistro" required></div>
+                            type="password" id="confirmarSenhaRegistro" required autocomplete="new-password"></div>
                     <button type="submit" class="botao-enviar-autenticacao">Criar Conta</button>
                     <div class="mensagem-autenticacao" id="mensagemRegistro"></div>
                 </form>
@@ -2210,21 +2427,33 @@
     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
     <script>
         const carros = [
-            { id: 1, modelo: "Ford Mustang GT 1967", marca: "Ford", anoFabricacao: "1967", anoModelo: "1967/1968", motor: "V8 4.7L (289 cu in)", transmissao: "Manual 4 velocidades", combustivel: "Gasolina", potencia: "271 HP", torque: "412 Nm", historia: "O Ford Mustang GT 1967 representa o auge da primeira geração do muscle car americano. Com seu design icônico e desempenho impressionante, tornou-se um símbolo da cultura automotiva dos anos 60. O modelo GT vinha com o motor V8 de 4.7 litros e diversas melhorias em relação aos modelos anteriores, incluindo para-choques redesenhados, grade maior e luzes traseiras sequenciais.", imagem: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663265967639/yZjClUhXFeqabNSJ.jpg" },
-            { id: 2, modelo: "Chevrolet Camaro SS 1969", marca: "Chevrolet", anoFabricacao: "1969", anoModelo: "1969", motor: "V8 5.7L (350 cu in)", transmissao: "Manual 4 velocidades", combustivel: "Gasolina", potencia: "295 HP", torque: "515 Nm", historia: "O Chevrolet Camaro SS 1969 é considerado por muitos entusiastas como o melhor Camaro de todos os tempos. Com seu design agressivo e lines marcantes, este muscle car foi a resposta da Chevrolet ao Ford Mustang. O motor V8 de 5.7 litros oferecia um desempenho excepcional para a época, tornando-o um dos carros mais desejados da década de 60.", imagem: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663385125974/NYpNGOsgTAPwSEoM.jpg" },
-            { id: 3, modelo: "Volkswagen Fusca 1300", marca: "Volkswagen", anoFabricacao: "1970", anoModelo: "1970", motor: "Boxer 4 cilindros 1.3L", transmissao: "Manual 4 velocidades", combustivel: "Gasolina", potencia: "44 HP", torque: "87 Nm", historia: "O Volkswagen Fusca é um dos carros mais emblemáticos da história automotiva mundial. Produzido de 1938 a 2003, o modelo 1300 de 1970 representa a evolução do design original de Ferdinand Porsche. Com mais de 21 milhões de unidades produzidas, o Fusca se tornou um símbolo de praticidade, confiabilidade e design atemporal.", imagem: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663265967639/tLBxnBmyruEmgVym.jpg" },
-            { id: 4, modelo: "Dodge Charger R/T 1970", marca: "Dodge", anoFabricacao: "1970", anoModelo: "1970", motor: "V8 7.2L (440 cu in)", transmissao: "Automática 3 velocidades", combustivel: "Gasolina", potencia: "375 HP", torque: "664 Nm", historia: "O Dodge Charger R/T 1970 é um ícone dos muscle cars americanos, famoso por sua participação no filme 'Velozes e Furiosos'. Com seu design agressivo e motor poderoso, este carro personificava o poder bruto da indústria automotiva americana no final dos anos 60 e início dos 70. O motor 440 Magnum oferecia desempenho devastador em linha reta.", imagem: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663265967639/psOtHAUYhVnQpdxH.jpg" },
-            { id: 5, modelo: "Porsche 911 Carrera RS 2.7 1973", marca: "Porsche", anoFabricacao: "1973", anoModelo: "1973", motor: "Boxer 6 cilindros 2.7L", transmissao: "Manual 5 velocidades", combustivel: "Gasolina", potencia: "210 HP", torque: "255 Nm", historia: "O Porsche 911 Carrera RS 2.7 de 1973 é considerado por muitos como o melhor 911 já produzido. Desenvolvido para competições, este modelo apresentava redução de peso significativa, motor mais potente e aerodinâmica aprimorada. Com apenas 1.580 unidades produzidas, tornou-se um dos carros mais cobiçados pelos colecionadores.", imagem: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663385125974/vfJvTbGDfKmLGkyk.jpg" },
+            { id: 1, modelo: "Ford Mustang GT 1967", marca: "Ford", anoFabricacao: "1967", anoModelo: "1967/1968", motor: "V8 4.7L (289 cu in)", transmissao: "Manual 4 velocidades", combustivel: "Gasolina", potencia: "271 HP", torque: "412 Nm", historia: "O Ford Mustang GT 1967 representa o auge da primeira geração do muscle car americano. Com seu design icônico e desempenho impressionante, tornou-se um símbolo da cultura automotiva dos anos 60. O modelo GT vinha com o motor V8 de 4.7 litros e diversas melhorias em relação aos modelos anteriores, incluindo para-choques redesenhados, grade maior e luzes traseiras sequenciais.", imagem: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663286268867/kRgpuedajbiCQsYv.jpg" },
+            { id: 2, modelo: "Chevrolet Camaro SS 1969", marca: "Chevrolet", anoFabricacao: "1969", anoModelo: "1969", motor: "V8 5.7L (350 cu in)", transmissao: "Manual 4 velocidades", combustivel: "Gasolina", potencia: "295 HP", torque: "515 Nm", historia: "O Chevrolet Camaro SS 1969 é considerado por muitos entusiastas como o melhor Camaro de todos os tempos. Com seu design agressivo e linhas marcantes, este muscle car foi a resposta da Chevrolet ao Ford Mustang. O motor V8 de 5.7 litros oferecia um desempenho excepcional para a época, tornando-o um dos carros mais desejados da década de 60.", imagem: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663286268867/llWaaIqKdlUgcdQn.webp" },
+            { id: 3, modelo: "Volkswagen Fusca 1300", marca: "Volkswagen", anoFabricacao: "1970", anoModelo: "1970", motor: "Boxer 4 cilindros 1.3L", transmissao: "Manual 4 velocidades", combustivel: "Gasolina", potencia: "44 HP", torque: "87 Nm", historia: "O Volkswagen Fusca é um dos carros mais emblemáticos da história automotiva mundial. Produzido de 1938 a 2003, o modelo 1300 de 1970 representa a evolução do design original de Ferdinand Porsche. Com mais de 21 milhões de unidades produzidas, o Fusca se tornou um símbolo de praticidade, confiabilidade e design atemporal.", imagem: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663286268867/BTEEAztBNCMxmlaq.jpg" },
+            { id: 4, modelo: "Dodge Charger R/T 1970", marca: "Dodge", anoFabricacao: "1970", anoModelo: "1970", motor: "V8 7.2L (440 cu in)", transmissao: "Automática 3 velocidades", combustivel: "Gasolina", potencia: "375 HP", torque: "664 Nm", historia: "O Dodge Charger R/T 1970 é um ícone dos muscle cars americanos, famoso por sua participação no filme 'Velozes e Furiosos'. Com seu design agressivo e motor poderoso, este carro personificava o poder bruto da indústria automotiva americana no final dos anos 60 e início dos 70. O motor 440 Magnum oferecia desempenho devastador em linha reta.", imagem: "https://autoentusiastas.com.br/ae/wp-content/uploads/2019/06/Charger-RT.jpg" },
+            { id: 5, modelo: "Porsche 911 Carrera RS 2.7 1973", marca: "Porsche", anoFabricacao: "1973", anoModelo: "1973", motor: "Boxer 6 cilindros 2.7L", transmissao: "Manual 5 velocidades", combustivel: "Gasolina", potencia: "210 HP", torque: "255 Nm", historia: "O Porsche 911 Carrera RS 2.7 de 1973 é considerado por muitos como o melhor 911 já produzido. Desenvolvido para competições, este modelo apresentava redução de peso significativa, motor mais potente e aerodinâmica aprimorada. Com apenas 1.580 unidades produzidas, tornou-se um dos carros mais cobiçados pelos colecionadores.", imagem: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663286268867/HqrOhuJGCPTYlMDN.jpg" },
             { id: 6, modelo: "Nissan Skyline GT-R R34", marca: "Nissan", anoFabricacao: "1999", anoModelo: "1999", motor: "RB26DETT 2.6L Twin-Turbo", transmissao: "Manual 6 velocidades", combustivel: "Gasolina", potencia: "280 HP (limitado)", torque: "392 Nm", historia: "O Nissan Skyline GT-R R34 é uma lenda dos carros esportivos japoneses, famoso por seu desempenho excepcional e tecnologia avançada. Equipado com o lendário motor RB26DETT de 2.6 litros com turbo duplo, o R34 era capaz de desempenho de supercarros a uma fração do preço. Seu sistema de tração integral ATTESA E-TS Pro tornou-o imbatível em competições. O modelo ganhou status de ícone cultural após estrelar nos filmes Velozes e Furiosos, onde era conduzido pelo personagem Brian O'Conner (Paul Walker). O R34 azul se tornou um dos carros mais reconhecíveis da franquia, imortalizando o modelo no imaginário popular.", imagem: "https://cdn.awsli.com.br/2500x2500/2571/2571273/produto/259229771/aut-77462--01-50fk0ve2ce.jpg" },
-            { id: 7, modelo: "Ferrari F40", marca: "Ferrari", anoFabricacao: "1987", anoModelo: "1987", motor: "V8 2.9L Twin-Turbo", transmissao: "Manual 5 velocidades", combustivel: "Gasolina", potencia: "478 HP", torque: "577 Nm", historia: "A Ferrari F40 foi criada para comemorar o 40º aniversário da Ferrari e foi o último carro aprovado por Enzo Ferrari antes de sua morte. Com carroceria em fibra de carbono e kevlar, e motor V8 biturbo de 2.9 litros, a F40 foi o primeiro carro de produção em série a ultrapassar a marca de 320 km/h. Apenas 1.315 unidades foram produzidas.", imagem: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663265967639/WzrjPPbYRYOoCsLD.jpg" },
-            { id: 8, modelo: "Lamborghini Countach LP400", marca: "Lamborghini", anoFabricacao: "1974", anoModelo: "1974", motor: "V12 3.9L", transmissao: "Manual 5 velocidades", combustivel: "Gasolina", potencia: "375 HP", torque: "361 Nm", historia: "O Lamborghini Countach LP400 foi apresentado ao mundo em 1974 e revolucionou o design de supercarros com suas linhas angulares e portas que abrem para cima (scissor doors). O motor V12 de 3.9 litros montado centralmente proporcionava desempenho extraordinário para a época. O Countach se tornou um ícone dos anos 80 e um objeto de desejo para uma geração inteira.", imagem: "https://i.pinimg.com/736x/a4/f3/4d/a4f34df89e8f5d3fd5fd9133ed8144d7.jpg" },
-            { id: 9, modelo: "BMW M3 E30", marca: "BMW", anoFabricacao: "1986", anoModelo: "1986", motor: "S14B23 2.3L 4 cilindros", transmissao: "Manual 5 velocidades", combustivel: "Gasolina", potencia: "200 HP", torque: "240 Nm", historia: "O BMW M3 E30 foi o primeiro M3 produzido e foi desenvolvido originalmente para homologação no Grupo A do Campeonato Mundial de Turismo. Com motor de 4 cilindros derivado de tecnologia de F1, o E30 M3 conquistou inúmeras vitórias em competições e estabeleceu a reputação da divisão M da BMW. Apenas 17.970 unidades foram produzidas.", imagem: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663385125974/MuSVaKnqEIYwbJql.jpg" },
-            { id: 10, modelo: "Ford GT40", marca: "Ford", anoFabricacao: "1966", anoModelo: "1966", motor: "V8 4.7L (289 cu in)", transmissao: "Manual 5 velocidades", combustivel: "Gasolina", potencia: "335 HP", torque: "515 Nm", historia: "O Ford GT40 foi desenvolvido para vencer a Ferrari em Le Mans após uma tentativa frustrada de compra da marca italiana. Com apenas 40 polegadas de altura (daí o nome GT40), este carro venceu as 24 Horas de Le Mans por quatro anos consecutivos (1966-1969), humilhando a Ferrari em seu próprio jogo. A vitória em 1966 foi histórica, com os GT40s ocupando as três primeiras posições.", imagem: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663385125974/GvtXVXQgEMXxuVcu.jpg" },
-            { id: 11, modelo: "Chevrolet Corvette Stingray C3", marca: "Chevrolet", anoFabricacao: "1969", anoModelo: "1969", motor: "V8 5.7L (350 cu in)", transmissao: "Manual 4 velocidades", combustivel: "Gasolina", potencia: "300 HP", torque: "515 Nm", historia: "O Chevrolet Corvette Stingray C3, introduzido em 1968, foi um dos carros esportivos americanos mais marcantes do século XX. Com design inspirado no conceito Mako Shark II de Larry Shinoda, o C3 combinava linhas aerodinâmicas com desempenho excepcional. A versão 1969 trouxe melhorias significativas no motor e na suspensão, consolidando sua reputação como um verdadeiro esportivo americano.", imagem: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663385125974/HWYxCVqjNTGhTBxW.jpg" },
-            { id: 12, modelo: "Volkswagen Karmann Ghia", marca: "Volkswagen", anoFabricacao: "1965", anoModelo: "1965", motor: "Boxer 4 cilindros 1.3L", transmissao: "Manual 4 velocidades", combustivel: "Gasolina", potencia: "40 HP", torque: "87 Nm", historia: "O Volkswagen Karmann Ghia foi apresentado em 1955 como um carro esportivo acessível baseado na plataforma do Fusca. Com carroceria desenhada pelo estúdio Ghia de Turin e fabricada pela Karmann, este modelo combinava a confiabilidade mecânica do Fusca com um design elegante e atemporal. Produzido até 1974, o Karmann Ghia se tornou um ícone do design automotivo dos anos 60.", imagem: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663385125974/kJXNSRTxYRVfvrUH.jpg" },
-            { id: 13, modelo: "Dodge Challenger R/T 1971", marca: "Dodge", anoFabricacao: "1971", anoModelo: "1971", motor: "V8 7.0L (426 Hemi)", transmissao: "Manual 4 velocidades", combustivel: "Gasolina", potencia: "425 HP", torque: "664 Nm", historia: "O Dodge Challenger R/T 1971 com motor Hemi é um dos muscle cars mais desejados por colecionadores. Com o lendário motor 426 Hemi, este carro oferecia desempenho brutal em linha reta. O design agressivo com grade dividida e faróis escamoteáveis tornou-o instantaneamente reconhecível. Apesar de sua produção limitada, o Challenger Hemi se tornou uma lenda dos drag strips americanos.", imagem: "https://s1.cdn.autoevolution.com/images/news/1971-dodge-charger-r-t-doesn-t-need-a-hemi-to-shine-rocks-rare-high-impact-color-254765_1.jpg" },
-            { id: 14, modelo: "Porsche 356 Speedster", marca: "Porsche", anoFabricacao: "1956", anoModelo: "1956", motor: "Boxer 4 cilindros 1.6L", transmissao: "Manual 4 velocidades", combustivel: "Gasolina", potencia: "60 HP", torque: "110 Nm", historia: "O Porsche 356 Speedster foi introduzido em 1954 como um modelo mais acessível e esportivo da linha 356. Com para-brisas baixo e capota de lona manual, o Speedster foi projetado para o mercado americano, especialmente para a Califórnia. Seu design elegante e desempenho ágil o tornaram popular entre entusiastas e competidores, sendo um dos Porsches mais colecionáveis até hoje.", imagem: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663385125974/TrOMfGRjdCwuuHzi.jpg" },
-            { id: 15, modelo: "Nissan 240Z", marca: "Nissan", anoFabricacao: "1970", anoModelo: "1970", motor: "L24 2.4L 6 cilindros em linha", transmissao: "Manual 4 velocidades", combustivel: "Gasolina", potencia: "151 HP", torque: "198 Nm", historia: "O Nissan 240Z, conhecido no Japão como Fairlady Z, revolucionou o mercado de carros esportivos acessíveis quando foi lançado em 1969. Combinando design elegante inspirado nos carros esportivos europeus, desempenho sólido e preço acessível, o 240Z foi um sucesso instantâneo nos EUA. Seu motor de seis cilindros em linha e tração traseira proporcionavam uma experiência de direção envolvente.", imagem: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663385125974/yXMEcCSOVUjhVvUO.jpg" }
+            { id: 7, modelo: "Ferrari F40", marca: "Ferrari", anoFabricacao: "1987", anoModelo: "1987", motor: "V8 2.9L Twin-Turbo", transmissao: "Manual 5 velocidades", combustivel: "Gasolina", potencia: "478 HP", torque: "577 Nm", historia: "A Ferrari F40 foi criada para comemorar o 40º aniversário da Ferrari e foi o último carro aprovado por Enzo Ferrari antes de sua morte. Com carroceria em fibra de carbono e kevlar, e motor V8 biturbo de 2.9 litros, a F40 foi o primeiro carro de produção em série a ultrapassar a marca de 320 km/h. Apenas 1.315 unidades foram produzidas.", imagem: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiLBuUNI60jdP-AdE5T-oPp6TWV_AvuXKzQbQ2sZ-l9D-FnkeNC6qskIL2&s=10" },
+            { id: 8, modelo: "Lamborghini Countach LP400", marca: "Lamborghini", anoFabricacao: "1974", anoModelo: "1974", motor: "V12 3.9L", transmissao: "Manual 5 velocidades", combustivel: "Gasolina", potencia: "375 HP", torque: "361 Nm", historia: "O Lamborghini Countach LP400 foi apresentado ao mundo em 1974 e revolucionou o design de supercarros com suas linhas angulares e portas que abrem para cima (scissor doors). O motor V12 de 3.9 litros montado centralmente proporcionava desempenho extraordinário para a época. O Countach se tornou um ícone dos anos 80 e um objeto de desejo para uma geração inteira.", imagem: "https://i.blogs.es/a5a06e/lamborghini-countach_lp_400-1973-1280-02/1366_2000.jpg" },
+            { id: 9, modelo: "BMW M3 E30", marca: "BMW", anoFabricacao: "1986", anoModelo: "1986", motor: "S14B23 2.3L 4 cilindros", transmissao: "Manual 5 velocidades", combustivel: "Gasolina", potencia: "200 HP", torque: "240 Nm", historia: "O BMW M3 E30 foi o primeiro M3 produzido e foi desenvolvido originalmente para homologação no Grupo A do Campeonato Mundial de Turismo. Com motor de 4 cilindros derivado de tecnologia de F1, o E30 M3 conquistou inúmeras vitórias em competições e estabeleceu a reputação da divisão M da BMW. Apenas 17.970 unidades foram produzidas.", imagem: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhXxDVJ01DcicsQFP1EmmV8d5I2MEHIwrKaQBC9ETFYUvzyfShnNU-KXNY&s=10" },
+            { id: 10, modelo: "Ford GT40", marca: "Ford", anoFabricacao: "1966", anoModelo: "1966", motor: "V8 4.7L (289 cu in)", transmissao: "Manual 5 velocidades", combustivel: "Gasolina", potencia: "335 HP", torque: "515 Nm", historia: "O Ford GT40 foi desenvolvido para vencer a Ferrari em Le Mans após uma tentativa frustrada de compra da marca italiana. Com apenas 40 polegadas de altura (daí o nome GT40), este carro venceu as 24 Horas de Le Mans por quatro anos consecutivos (1966-1969), humilhando a Ferrari em seu próprio jogo. A vitória em 1966 foi histórica, com os GT40s ocupando as três primeiras posições.", imagem: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663286268867/ZvxMXbwFHhJXRwPj.jpg" },
+            { id: 11, modelo: "Chevrolet Corvette Stingray C3", marca: "Chevrolet", anoFabricacao: "1969", anoModelo: "1969", motor: "V8 5.7L (350 cu in)", transmissao: "Manual 4 velocidades", combustivel: "Gasolina", potencia: "300 HP", torque: "515 Nm", historia: "O Chevrolet Corvette Stingray C3, introduzido em 1968, foi um dos carros esportivos americanos mais marcantes do século XX. Com design inspirado no conceito Mako Shark II de Larry Shinoda, o C3 combinava linhas aerodinâmicas com desempenho excepcional. A versão 1969 trouxe melhorias significativas no motor e na suspensão, consolidando sua reputação como um verdadeiro esportivo americano.", imagem: "https://www.corvsport.com/wp-content/uploads/2022/01/Corvette-stingray.jpg" },
+            { id: 12, modelo: "Volkswagen Karmann Ghia", marca: "Volkswagen", anoFabricacao: "1965", anoModelo: "1965", motor: "Boxer 4 cilindros 1.3L", transmissao: "Manual 4 velocidades", combustivel: "Gasolina", potencia: "40 HP", torque: "87 Nm", historia: "O Volkswagen Karmann Ghia foi apresentado em 1955 como um carro esportivo acessível baseado na plataforma do Fusca. Com carroceria desenhada pelo estúdio Ghia de Turin e fabricada pela Karmann, este modelo combinava a confiabilidade mecânica do Fusca com um design elegante e atemporal. Produzido até 1974, o Karmann Ghia se tornou um ícone do design automotivo dos anos 60.", imagem: "https://cdn.dealeraccelerate.com/worldwide/1/3405/160325/790x1024/1965-volkswagen-karmann-ghia" },
+            { id: 13, modelo: "Dodge Challenger R/T 1971", marca: "Dodge", anoFabricacao: "1971", anoModelo: "1971", motor: "V8 7.0L (426 Hemi)", transmissao: "Manual 4 velocidades", combustivel: "Gasolina", potencia: "425 HP", torque: "664 Nm", historia: "O Dodge Challenger R/T 1971 com motor Hemi é um dos muscle cars mais desejados por colecionadores. Com o lendário motor 426 Hemi, este carro oferecia desempenho brutal em linha reta. O design agressivo com grade dividida e faróis escamoteáveis tornou-o instantaneamente reconhecível. Apesar de sua produção limitada, o Challenger Hemi se tornou uma lenda dos drag strips americanos.", imagem: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663286268867/GVVjMcBoqdVgTrRJ.jpg" },
+            { id: 14, modelo: "Porsche 356 Speedster", marca: "Porsche", anoFabricacao: "1956", anoModelo: "1956", motor: "Boxer 4 cilindros 1.6L", transmissao: "Manual 4 velocidades", combustivel: "Gasolina", potencia: "60 HP", torque: "110 Nm", historia: "O Porsche 356 Speedster foi introduzido em 1954 como um modelo mais acessível e esportivo da linha 356. Com para-brisas baixo e capota de lona manual, o Speedster foi projetado para o mercado americano, especialmente para a Califórnia. Seu design elegante e desempenho ágil o tornaram popular entre entusiastas e competidores, sendo um dos Porsches mais colecionáveis até hoje.", imagem: "https://images-porsche.imgix.net/-/media/00B9B131060041F3B06E5713C7FF04B5_50A6D9603C7A474CA72F4372B5357483_020_info-slider_a_1600_super-speedster_1956-58?w=1299&q=85&auto=format" },
+            { id: 15, modelo: "Nissan 240Z", marca: "Nissan", anoFabricacao: "1970", anoModelo: "1970", motor: "L24 2.4L 6 cilindros em linha", transmissao: "Manual 4 velocidades", combustivel: "Gasolina", potencia: "151 HP", torque: "198 Nm", historia: "O Nissan 240Z, conhecido no Japão como Fairlady Z, revolucionou o mercado de carros esportivos acessíveis quando foi lançado em 1969. Combinando design elegante inspirado nos carros esportivos europeus, desempenho sólido e preço acessível, o 240Z foi um sucesso instantâneo nos EUA. Seu motor de seis cilindros em linha e tração traseira proporcionavam uma experiência de direção envolvente.", imagem: "https://hips.hearstapps.com/hmg-prod/images/1973-datsun-240z-155608271395d565ef66e7dmg-2536-e1557181401289-940x628-1557523367.jpg" },
+            { id: 16, modelo: "Mercedes-Benz 300SL Gullwing", marca: "Mercedes-Benz", anoFabricacao: "1954", anoModelo: "1954", motor: "3.0L Inline-6", transmissao: "Manual 4 velocidades", combustivel: "Gasolina", potencia: "215 HP", torque: "275 Nm", historia: "O 300SL Gullwing é famoso por suas portas asa de gaivota e por ser o primeiro carro de produção com injeção direta de combustível.", imagem: "https://cdn.rmsothebys.com/2/3/a/b/e/c/23abec4660e26390f1dc8fcbe9f52f531b30394c.webp" },
+            { id: 17, modelo: "Jaguar E-Type Series 1", marca: "Jaguar", anoFabricacao: "1961", anoModelo: "1961", motor: "3.8L Inline-6", transmissao: "Manual 4 velocidades", combustivel: "Gasolina", potencia: "265 HP", torque: "353 Nm", historia: "Enzo Ferrari chamou o Jaguar E-Type de 'o carro mais bonito já fabricado'. Combinava beleza, alto desempenho e preço competitivo.", imagem: "https://www.super-hobby.it/zdjecia/7/8/6/2675_rd.jpg" },
+            { id: 18, modelo: "Aston Martin DB5", marca: "Aston Martin", anoFabricacao: "1963", anoModelo: "1963", motor: "4.0L Inline-6", transmissao: "Manual 5 velocidades", combustivel: "Gasolina", potencia: "282 HP", torque: "390 Nm", historia: "Famoso por ser o carro de James Bond, o DB5 é o epítome do luxo e sofisticação britânica com desempenho de GT.", imagem: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663286268867/YTAVFAHZiDjZEnlR.jpg" },
+            { id: 19, modelo: "McLaren F1", marca: "McLaren", anoFabricacao: "1992", anoModelo: "1992", motor: "6.1L V12 BMW", transmissao: "Manual 6 velocidades", combustivel: "Gasolina", potencia: "627 HP", torque: "650 Nm", historia: "O McLaren F1 redefiniu os supercarros nos anos 90, mantendo o recorde de carro aspirado mais rápido do mundo por décadas.", imagem: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663286268867/gBAkOUAlvjjhqYaZ.jpg" },
+            { id: 20, modelo: "Ferrari 250 GTO", marca: "Ferrari", anoFabricacao: "1962", anoModelo: "1962", motor: "3.0L V12", transmissao: "Manual 5 velocidades", combustivel: "Gasolina", potencia: "300 HP", torque: "294 Nm", historia: "O 250 GTO é um dos carros mais valiosos e desejados do mundo, um ícone das corridas de GT dos anos 60.", imagem: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663286268867/fwlGErtnlXcLVOnx.jpg" },
+            { id: 21, modelo: "Lamborghini Miura SV", marca: "Lamborghini", anoFabricacao: "1971", anoModelo: "1971", motor: "3.9L V12", transmissao: "Manual 5 velocidades", combustivel: "Gasolina", potencia: "385 HP", torque: "400 Nm", historia: "O Miura é frequentemente citado como o primeiro supercarro de motor central, e a versão SV é a sua evolução definitiva.", imagem: "https://res.cloudinary.com/kidston/image/upload/c_fill/2020/10/PB_20171121_09711.jpg" },
+            {"id": 22, "modelo": "Shelby Cobra 427 S/C 1965", "marca": "Shelby", "anoFabricacao": "1965", "anoModelo": "1965", "motor": "V8 7.0L (427 cu in)", "transmissao": "Manual 4 velocidades", "combustivel": "Gasolina", "potencia": "485 HP", "torque": "651 Nm", "historia": "O Shelby Cobra 427 S/C (Semi-Competition) é um dos carros mais brutais e desejados da história. Nascido da visão de Carroll Shelby de colocar um motor V8 americano em um chassi leve britânico, a versão 427 com motor Ford 'Side-Oiler' oferecia um desempenho que assustava até pilotos profissionais. Com sua carroceria larga e escapamentos laterais, o Cobra tornou-se o símbolo máximo de potência bruta e design funcional.", "imagem": "https://cdn.dealeraccelerate.com/canepa/1/3174/112513/x/1965-shelby-cobra-427-s-c"},
+            {"id": 23, "modelo": "Toyota 2000GT 1967", "marca": "Toyota", "anoFabricacao": "1967", "anoModelo": "1967", "motor": "2.0L 6 cilindros em linha", "transmissao": "Manual 5 velocidades", "combustivel": "Gasolina", "potencia": "150 HP", "torque": "175 Nm", "historia": "O Toyota 2000GT mudou a percepção mundial sobre os carros japoneses, provando que o Japão podia construir um supercarro capaz de rivalizar com os melhores da Europa. Com design elegante e interior luxuoso com acabamento em madeira de lei, o 2000GT ganhou fama mundial ao aparecer no filme de James Bond 'Com 007 Só Se Vive Duas Vezes'. Apenas 351 unidades foram produzidas, tornando-o extremamente raro.", "imagem": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRY2Isnf8UnmliBEEezT0ri0mXddipvuNvUzJLjkXi_ftAmVRUsJXQQty4&s=10"},
+            {"id": 24, "modelo": "Mercedes-Benz 190E 2.5-16 Evolution II", "marca": "Mercedes-Benz", "anoFabricacao": "1990", "anoModelo": "1990", "motor": "2.5L 4 cilindros 16V", "transmissao": "Manual 5 velocidades (Getrag)", "combustivel": "Gasolina", "potencia": "235 HP", "torque": "245 Nm", "historia": "O 190E Evolution II é uma lenda das pistas que foi trazida para as ruas. Desenvolvido para homologação no campeonato DTM, este Mercedes apresenta um kit aerodinâmico agressivo, incluindo um enorme aerofólio traseiro ajustável. Seu motor, afinado pela Cosworth, era uma obra-prima de engenharia para a época. Foram produzidas apenas 502 unidades, todas na cor azul-preto metálico.", "imagem": "https://motorshow.com.br/wp-content/uploads/sites/2/2022/01/mercedes-benz-190e-25-16-evolution-ii-9.jpg"},
+            {"id": 25, "modelo": "Lancia Stratos HF 1973", "marca": "Lancia", "anoFabricacao": "1973", "anoModelo": "1973", "motor": "2.4L V6 (Ferrari Dino)", "transmissao": "Manual 5 velocidades", "combustivel": "Gasolina", "potencia": "190 HP", "torque": "226 Nm", "historia": "O Lancia Stratos foi o primeiro carro projetado do zero especificamente para ralis. Com seu design em forma de cunha desenhado por Marcello Gandini na Bertone, o Stratos era curto, largo e extremamente ágil. Equipado com o motor V6 da Ferrari Dino, ele dominou o Campeonato Mundial de Rali, vencendo os títulos de 1974, 1975 e 1976, tornando-se um dos carros de rali mais icônicos de todos os tempos.", "imagem": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDA1bgQ7D0Id7VuD__fVz-dW4rvdhtoIfmJVPcSOTcXjm7bUmQRTx5eY4&s=10"},
+            {"id": 26, "modelo": "Audi Quattro 1980", "marca": "Audi", "anoFabricacao": "1980", "anoModelo": "1980", "motor": "2.1L 5 cilindros Turbo", "transmissao": "Manual 5 velocidades", "combustivel": "Gasolina", "potencia": "200 HP", "torque": "285 Nm", "historia": "O Audi Quattro revolucionou o mundo do rali e dos carros de rua ao introduzir a tração integral permanente em um carro de alto desempenho. Seu sistema 'quattro' provou que a tração nas quatro rodas não era apenas para veículos off-road, mas uma vantagem crucial em termos de aderência e segurança em qualquer superfície. O som característico do seu motor de 5 cilindros turbo tornou-se música para os entusiastas.", "imagem": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7BGq4BZqN7-LYKAxpV1LgP_94atqk4qL_xmGv8yxBVwJ-8FHQkFNNraMS&s=10"},
+            {"id": 27, "modelo": "De Tomaso Pantera 1971", "marca": "De Tomaso", "anoFabricacao": "1971", "anoModelo": "1971", "motor": "V8 5.8L (Ford Cleveland)", "transmissao": "Manual 5 velocidades (ZF)", "combustivel": "Gasolina", "potencia": "330 HP", "torque": "466 Nm", "historia": "O De Tomaso Pantera é o casamento perfeito entre o design exótico italiano e a força bruta americana. Desenhado pela Ghia, o Pantera apresentava uma carroceria de motor central elegante que abrigava um confiável motor Ford V8 351 Cleveland. Esta combinação oferecia o visual de um supercarro europeu com a facilidade de manutenção de um muscle car, tornando-o um sucesso duradouro por mais de duas décadas.", "imagem": "https://images.mecum.com/image/upload/c_fill,f_auto,g_center,q_80,w_1600,h_899/v1749216586/auctions/CA25/1148669/685906.jpg?"},
         ];
 
         let usuarioAtual = null;
@@ -2350,7 +2579,7 @@
             const carrosPaginados = carrosFiltrados.slice(inicio, inicio + carrosPorPagina);
             containerCarros.innerHTML = '';
             if (carrosFiltrados.length === 0) {
-                containerCarros.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 5rem; background: linear-gradient(145deg, var(--fundo-secundario) 0%, #1E1E1E 100%); border-radius: var(--borda-arredondada); border: 1px solid rgba(248, 180, 0, 0.1);"><i class="fas fa-car" style="font-size: 4rem; color: var(--primaria); margin-bottom: 1.5rem; opacity: 0.5;"></i><h3 style="color: var(--texto-claro); margin-bottom: 1rem; font-family: 'Montserrat', sans-serif;">${filtroAtual === 'favoritos' ? 'Nenhum carro favoritado' : 'Nenhum carro encontrado'}</h3><p style="color: var(--texto-cinza); max-width: 500px; margin: 0 auto;">${filtroAtual === 'favoritos' ? 'Adicione carros aos seus favoritos para vê-los aqui!' : 'Tente selecionar outra marca no menu de catálogo.'}</p>${filtroAtual === 'favoritos' && !usuarioAtual ? '<button class="botao-cta" style="margin-top: 2rem;" id="botaoIrParaLogin">Fazer Login</button>' : ''}</div>`;
+                containerCarros.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 5rem; background: linear-gradient(145deg, var(--fundo-secundario) 0%, #1E1E1E 100%); border-radius: 12px; border: 1px solid rgba(248, 180, 0, 0.1);"><i class="fas fa-car" style="font-size: 4rem; color: var(--primaria); margin-bottom: 1.5rem; opacity: 0.5;"></i><h3 style="color: var(--texto-claro); margin-bottom: 1rem; font-family: 'Montserrat', sans-serif;">${filtroAtual === 'favoritos' ? 'Nenhum carro favoritado' : 'Nenhum carro encontrado'}</h3><p style="color: var(--texto-cinza); max-width: 500px; margin: 0 auto;">${filtroAtual === 'favoritos' ? 'Adicione carros aos seus favoritos para vê-los aqui!' : 'Tente selecionar outra marca no menu de catálogo.'}</p>${filtroAtual === 'favoritos' && !usuarioAtual ? '<button class="botao-cta" style="margin-top: 2rem;" id="botaoIrParaLogin">Fazer Login</button>' : ''}</div>`;
                 if (filtroAtual === 'favoritos' && !usuarioAtual) document.getElementById('botaoIrParaLogin').addEventListener('click', mostrarModalAutenticacao);
                 paginacao.innerHTML = ''; return;
             }
@@ -2387,7 +2616,7 @@
             const car = carros.find(c => c.id === carId); if (!car) return;
             const modal = document.getElementById('modalCarro'); const tituloModal = document.getElementById('tituloModalCarro'); const corpoModal = document.getElementById('corpoModalCarro');
             const favoritado = favoritosCarros.includes(carId); tituloModal.innerHTML = car.modelo;
-            const imgContainer = document.createElement('div'); imgContainer.className = 'modal-imagem-container'; const img = document.createElement('img'); img.src = car.imagem || 'https://via.placeholder.com/800x400?text=Imagem+Indispon%C3%ADvel'; img.alt = car.modelo; img.className = 'modal-imagem'; imgContainer.appendChild(img);
+            const imgContainer = document.createElement('div'); imgContainer.className = 'modal-imagem-container'; const img = document.createElement('img'); img.src = car.imagem; img.alt = car.modelo; img.className = 'modal-imagem'; img.onerror = function() { this.src = 'https://via.placeholder.com/800x400/1A1A1A/f8b400?text=' + encodeURIComponent(car.modelo); }; imgContainer.appendChild(img);
             const gradeDetalhes = document.createElement('div'); gradeDetalhes.className = 'modal-detalhes-grade';
             gradeDetalhes.innerHTML = `<div class="detalhe-item"><div class="detalhe-rotulo">Marca</div><div class="detalhe-valor">${car.marca}</div></div><div class="detalhe-item"><div class="detalhe-rotulo">Ano de Fabricação</div><div class="detalhe-valor">${car.anoFabricacao}</div></div><div class="detalhe-item"><div class="detalhe-rotulo">Ano/Modelo</div><div class="detalhe-valor">${car.anoModelo}</div></div><div class="detalhe-item"><div class="detalhe-rotulo">Motor</div><div class="detalhe-valor">${car.motor}</div></div><div class="detalhe-item"><div class="detalhe-rotulo">Potência</div><div class="detalhe-valor">${car.potencia}</div></div><div class="detalhe-item"><div class="detalhe-rotulo">Torque</div><div class="detalhe-valor">${car.torque}</div></div><div class="detalhe-item"><div class="detalhe-rotulo">Transmissão</div><div class="detalhe-valor">${car.transmissao}</div></div><div class="detalhe-item"><div class="detalhe-rotulo">Combustível</div><div class="detalhe-valor">${car.combustivel}</div></div>`;
             const secaoHistoria = document.createElement('div'); secaoHistoria.className = 'historia-secao'; secaoHistoria.innerHTML = `<h4 class="historia-titulo"><i class="fas fa-history"></i> História</h4><p class="historia-texto">${car.historia}</p>`;
@@ -2436,9 +2665,9 @@
 
         function mostrarNotificacao(mensagem, tipo) {
             const notificacao = document.createElement('div'); notificacao.className = `notificacao ${tipo}`; notificacao.textContent = mensagem;
-            notificacao.style.cssText = `position: fixed; top: 120px; right: 20px; background: ${tipo === 'sucesso' ? 'linear-gradient(135deg, #2ecc71, #27ae60)' : 'linear-gradient(135deg, var(--primaria), var(--primaria-escura))'}; color: ${tipo === 'sucesso' ? 'white' : '#121212'}; padding: 18px 25px; border-radius: var(--borda-arredondada-pequena); z-index: 3000; font-weight: 500; box-shadow: var(--sombra); animation: deslizarEntrada 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); max-width: 400px; border-left: 4px solid ${tipo === 'sucesso' ? '#27ae60' : 'var(--primaria-escura)'}; font-family: 'Montserrat', sans-serif;`;
+            notificacao.style.cssText = `position: fixed; top: 120px; right: 20px; background: ${tipo === 'sucesso' ? 'linear-gradient(135deg, #2ecc71, #27ae60)' : 'linear-gradient(135deg, var(--primaria), var(--primaria-escura))'}; color: ${tipo === 'sucesso' ? 'white' : '#121212'}; padding: 18px 25px; border-radius: 8px; z-index: 3000; font-weight: 500; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); animation: deslizarEntrada 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); max-width: 400px; border-left: 4px solid ${tipo === 'sucesso' ? '#27ae60' : '#e6a200'}; font-family: 'Montserrat', sans-serif;`;
             document.body.appendChild(notificacao);
-            setTimeout(() => { notificacao.style.animation = 'deslizarSaida 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)'; setTimeout(() => document.body.removeChild(notificacao), 400); }, 4000);
+            setTimeout(() => { notificacao.style.animation = 'deslizarSaida 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)'; setTimeout(() => { if (notificacao.parentNode) document.body.removeChild(notificacao); }, 400); }, 4000);
             if (!document.querySelector('#estilos-notificacao')) { const estilo = document.createElement('style'); estilo.id = 'estilos-notificacao'; estilo.textContent = `@keyframes deslizarEntrada { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } } @keyframes deslizarSaida { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%); opacity: 0; } }`; document.head.appendChild(estilo); }
         }
     </script>
