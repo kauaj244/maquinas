@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="theme-color" content="#0A0A0A">
-    <meta name="description" content="Máquinas Icônicas - Coleção exclusiva dos carros mais marcantes da história automotiva">
+    <meta name="description"
+        content="Máquinas Icônicas - Coleção exclusiva dos carros mais marcantes da história automotiva">
     <title>Máquinas Icônicas - Carros Clássicos</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <style>
         :root {
             --bg-primary: #0a0a0f;
@@ -27,9 +30,9 @@
             --radius-md: 14px;
             --radius-sm: 10px;
             --radius-xs: 8px;
-            --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
-            --shadow-md: 0 8px 32px rgba(0,0,0,0.4);
-            --shadow-lg: 0 16px 48px rgba(0,0,0,0.5);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
             --shadow-glow: 0 0 40px var(--accent-glow);
             --transition: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1.2);
             --transition-smooth: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
@@ -76,7 +79,6 @@
             opacity: 0.5;
         }
 
-        /* ========== HEADER ========== */
         header {
             background: rgba(10, 10, 15, 0.85);
             backdrop-filter: blur(20px) saturate(180%);
@@ -95,8 +97,15 @@
         }
 
         @keyframes slideDown {
-            from { transform: translateY(-100%); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
         }
 
         .logo {
@@ -122,11 +131,20 @@
         }
 
         @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
         }
 
-        .logo-icone:hover { transform: scale(1.08) rotate(-5deg); }
+        .logo-icone:hover {
+            transform: scale(1.08) rotate(-5deg);
+        }
 
         .logo-texto {
             font-family: var(--font-display);
@@ -139,7 +157,7 @@
             background-clip: text;
         }
 
-        .secao-usuario {
+        .header-direita {
             display: flex;
             align-items: center;
             gap: 12px;
@@ -163,8 +181,15 @@
         }
 
         @keyframes glow {
-            0%, 100% { box-shadow: 0 4px 10px rgba(248, 180, 0, 0.3); }
-            50% { box-shadow: 0 8px 20px rgba(248, 180, 0, 0.6); }
+
+            0%,
+            100% {
+                box-shadow: 0 4px 10px rgba(248, 180, 0, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 8px 20px rgba(248, 180, 0, 0.6);
+            }
         }
 
         .avatar-usuario:hover {
@@ -194,21 +219,22 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.25) 50%, transparent 100%);
+            background: linear-gradient(135deg, transparent 0%, rgba(255, 255, 255, 0.25) 50%, transparent 100%);
             transform: translateX(-100%);
             transition: transform 0.6s ease;
         }
 
-        .botao-autenticacao:hover::after { transform: translateX(100%); }
+        .botao-autenticacao:hover::after {
+            transform: translateX(100%);
+        }
 
         .botao-autenticacao:hover {
             transform: translateY(-2px);
             box-shadow: 0 8px 28px rgba(248, 180, 0, 0.4);
         }
 
-        /* ========== MENU HAMBURGUER ========== */
         .menu-hamburguer {
-            display: none;
+            display: flex;
             flex-direction: column;
             justify-content: center;
             gap: 6px;
@@ -219,6 +245,7 @@
             background: none;
             border: none;
             padding: 4px;
+            order: 3;
         }
 
         .menu-hamburguer span {
@@ -235,13 +262,17 @@
             transform: rotate(45deg) translate(6px, 6px);
             background: var(--accent);
         }
-        .menu-hamburguer.ativo span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+
+        .menu-hamburguer.ativo span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+
         .menu-hamburguer.ativo span:nth-child(3) {
             transform: rotate(-45deg) translate(6px, -6px);
             background: var(--accent);
         }
 
-        /* ========== MENU OVERLAY ========== */
         .menu-overlay {
             position: fixed;
             inset: 0;
@@ -253,15 +284,19 @@
             visibility: hidden;
             transition: opacity 0.4s ease, visibility 0.4s ease;
         }
-        .menu-overlay.ativo { opacity: 1; visibility: visible; }
+
+        .menu-overlay.ativo {
+            opacity: 1;
+            visibility: visible;
+        }
 
         /* ========== MENU LATERAL ========== */
         .menu-lateral {
             position: fixed;
             top: 0;
             right: -100%;
-            width: 380px;
-            max-width: 88vw;
+            width: 420px;
+            max-width: 92vw;
             height: 100vh;
             height: 100dvh;
             background: var(--bg-secondary);
@@ -274,7 +309,10 @@
             flex-direction: column;
             gap: 1.2rem;
         }
-        .menu-lateral.ativo { right: 0; }
+
+        .menu-lateral.ativo {
+            right: 0;
+        }
 
         .info-usuario {
             text-align: center;
@@ -283,17 +321,45 @@
             border-radius: var(--radius-md);
             border: 1px solid var(--border);
         }
-        .info-usuario .avatar-usuario { width: 70px; height: 70px; font-size: 1.5rem; margin: 0 auto 1rem; animation: float 3s infinite ease-in-out; }
 
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-5px); }
+        .info-usuario .avatar-usuario {
+            width: 70px;
+            height: 70px;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
+            animation: float 3s infinite ease-in-out;
         }
 
-        .nome-usuario { font-weight: 700; font-size: 1.2rem; font-family: var(--font-display); }
-        .email-usuario { color: var(--text-muted); font-size: 0.85rem; }
+        @keyframes float {
 
-        .menu-nav { list-style: none; display: flex; flex-direction: column; gap: 4px; flex-grow: 1; }
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .nome-usuario {
+            font-weight: 700;
+            font-size: 1.2rem;
+            font-family: var(--font-display);
+        }
+
+        .email-usuario {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .menu-nav {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex-grow: 1;
+        }
 
         .menu-nav a {
             color: var(--text-secondary);
@@ -309,15 +375,28 @@
             border: 1px solid transparent;
         }
 
-        .menu-nav a:hover, .menu-nav a.ativo {
+        .menu-nav a:hover,
+        .menu-nav a.ativo {
             color: #fff;
             background: rgba(248, 180, 0, 0.08);
             border-color: var(--border-accent);
         }
 
-        .menu-nav a i { width: 22px; text-align: center; color: var(--accent); font-size: 1rem; }
-        .seta-submenu { margin-left: auto; transition: transform 0.35s ease; }
-        .seta-submenu.girada { transform: rotate(180deg); }
+        .menu-nav a i {
+            width: 22px;
+            text-align: center;
+            color: var(--accent);
+            font-size: 1rem;
+        }
+
+        .seta-submenu {
+            margin-left: auto;
+            transition: transform 0.35s ease;
+        }
+
+        .seta-submenu.girada {
+            transform: rotate(180deg);
+        }
 
         .catalogo-submenu {
             max-height: 0;
@@ -327,8 +406,15 @@
             border-left: 2px solid var(--border-accent);
             list-style: none;
         }
-        .catalogo-submenu.expandido { max-height: 600px; }
-        .catalogo-submenu a { font-size: 0.9rem; padding: 0.65rem 1rem; }
+
+        .catalogo-submenu.expandido {
+            max-height: 600px;
+        }
+
+        .catalogo-submenu a {
+            font-size: 0.9rem;
+            padding: 0.65rem 1rem;
+        }
 
         .botao-login-menu {
             display: block;
@@ -346,12 +432,12 @@
             margin-top: auto;
             box-shadow: 0 4px 16px rgba(248, 180, 0, 0.2);
         }
+
         .botao-login-menu:hover {
             box-shadow: 0 8px 28px rgba(248, 180, 0, 0.4);
             transform: translateY(-2px);
         }
 
-        /* ========== HERO ========== */
         .hero {
             min-height: 100vh;
             display: flex;
@@ -362,6 +448,7 @@
             position: relative;
             overflow: hidden;
         }
+
         .hero::before {
             content: '';
             position: absolute;
@@ -369,7 +456,12 @@
             background: radial-gradient(ellipse at center, rgba(248, 180, 0, 0.06) 0%, transparent 70%);
             pointer-events: none;
         }
-        .hero-conteudo { max-width: 800px; position: relative; z-index: 1; }
+
+        .hero-conteudo {
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+        }
 
         .hero h1 {
             font-family: var(--font-display);
@@ -392,18 +484,39 @@
         }
 
         @keyframes scaleIn {
-            from { opacity: 0; transform: scale(0.8); }
-            to { opacity: 1; transform: scale(1); }
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
         }
 
         @keyframes shimmer {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
         }
 
         @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(40px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .hero p {
@@ -442,19 +555,23 @@
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
             transition: left 0.7s ease;
         }
 
-        .botao-cta:hover::before { left: 100%; }
+        .botao-cta:hover::before {
+            left: 100%;
+        }
 
         .botao-cta:hover {
             transform: translateY(-4px) scale(1.05);
             box-shadow: 0 14px 36px rgba(248, 180, 0, 0.5);
         }
 
-        /* ========== SEÇÕES ========== */
-        section { position: relative; padding: 5rem 2rem; }
+        section {
+            position: relative;
+            padding: 5rem 2rem;
+        }
 
         .secao-contador {
             background: var(--bg-secondary);
@@ -484,8 +601,13 @@
             animation: float 4s infinite ease-in-out;
         }
 
-        .contador-item:nth-child(2) { animation-delay: 0.5s; }
-        .contador-item:nth-child(3) { animation-delay: 1s; }
+        .contador-item:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .contador-item:nth-child(3) {
+            animation-delay: 1s;
+        }
 
         .contador-item:hover {
             border-color: var(--border-accent);
@@ -493,8 +615,19 @@
             box-shadow: var(--shadow-md);
         }
 
-        .contador-numero { font-family: var(--font-display); font-weight: 800; font-size: 3.2rem; color: var(--accent); }
-        .contador-rotulo { color: var(--text-muted); font-weight: 500; font-size: 0.95rem; margin-top: 0.4rem; }
+        .contador-numero {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 3.2rem;
+            color: var(--accent);
+        }
+
+        .contador-rotulo {
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.95rem;
+            margin-top: 0.4rem;
+        }
 
         .titulo-secao {
             text-align: center;
@@ -508,7 +641,9 @@
             transform: translateX(-50%);
         }
 
-        .titulo-secao span { color: var(--accent); }
+        .titulo-secao span {
+            color: var(--accent);
+        }
 
         .titulo-secao::after {
             content: '';
@@ -522,11 +657,15 @@
         }
 
         @keyframes expandWidth {
-            from { width: 0; }
-            to { width: 60px; }
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 60px;
+            }
         }
 
-        /* ========== CARROSSEL ========== */
         .carrossel {
             position: relative;
             max-width: 1200px;
@@ -557,30 +696,43 @@
             transition: transform 0.7s ease;
         }
 
-        .carrossel-slide:hover img { transform: scale(1.06); }
+        .carrossel-slide:hover img {
+            transform: scale(1.06);
+        }
 
         .carrossel-legenda {
             position: absolute;
             bottom: 0;
             left: 0;
             right: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.6) 60%, transparent 100%);
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.6) 60%, transparent 100%);
             padding: 3.5rem 2rem 1.5rem;
             pointer-events: none;
             transform: translateY(100%);
             transition: transform 0.5s ease;
         }
 
-        .carrossel-slide:hover .carrossel-legenda { transform: translateY(0); }
+        .carrossel-slide:hover .carrossel-legenda {
+            transform: translateY(0);
+        }
 
-        .carrossel-legenda h3 { font-family: var(--font-display); font-size: 2rem; font-weight: 700; margin-bottom: 0.3rem; }
-        .carrossel-legenda p { color: var(--text-secondary); font-size: 1rem; }
+        .carrossel-legenda h3 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .carrossel-legenda p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
 
         .botao-carrossel {
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            background: rgba(10,10,15,0.75);
+            background: rgba(10, 10, 15, 0.75);
             backdrop-filter: blur(10px);
             color: #fff;
             border: 1px solid var(--border);
@@ -604,10 +756,20 @@
             transform: translateY(-50%) scale(1.2);
         }
 
-        .botao-anterior { left: 20px; }
-        .botao-proximo { right: 20px; }
+        .botao-anterior {
+            left: 20px;
+        }
 
-        .carrossel-pontos { display: flex; justify-content: center; gap: 10px; margin-top: 1.5rem; }
+        .botao-proximo {
+            right: 20px;
+        }
+
+        .carrossel-pontos {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 1.5rem;
+        }
 
         .ponto {
             width: 12px;
@@ -645,8 +807,15 @@
         }
 
         @keyframes fadeScale {
-            from { opacity: 0; transform: scale(0.9); }
-            to { opacity: 1; transform: scale(1); }
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
         }
 
         .cartao-carro:hover {
@@ -655,7 +824,11 @@
             box-shadow: var(--shadow-lg);
         }
 
-        .imagem-carro { height: 220px; overflow: hidden; position: relative; }
+        .imagem-carro {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
 
         .imagem-carro::after {
             content: '';
@@ -674,9 +847,13 @@
             transition: transform 0.6s ease;
         }
 
-        .cartao-carro:hover .imagem-carro img { transform: scale(1.08); }
+        .cartao-carro:hover .imagem-carro img {
+            transform: scale(1.08);
+        }
 
-        .info-carro { padding: 1.5rem; }
+        .info-carro {
+            padding: 1.5rem;
+        }
 
         .cabecalho-carro {
             display: flex;
@@ -686,7 +863,12 @@
             margin-bottom: 0.5rem;
         }
 
-        .modelo-carro { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; line-height: 1.3; }
+        .modelo-carro {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.3rem;
+            line-height: 1.3;
+        }
 
         .ano-carro {
             background: rgba(248, 180, 0, 0.12);
@@ -729,7 +911,11 @@
             line-height: 1.6;
         }
 
-        .acoes-carro { display: flex; gap: 0.8rem; align-items: center; }
+        .acoes-carro {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+        }
 
         .botao-detalhes {
             flex: 1;
@@ -761,7 +947,9 @@
             z-index: -1;
         }
 
-        .botao-detalhes:hover::before { left: 0; }
+        .botao-detalhes:hover::before {
+            left: 0;
+        }
 
         .botao-detalhes:hover {
             color: #0a0a0f;
@@ -774,7 +962,7 @@
             width: 42px;
             height: 42px;
             border-radius: 50%;
-            background: rgba(255,255,255,0.04);
+            background: rgba(255, 255, 255, 0.04);
             border: 1px solid var(--border);
             color: var(--text-muted);
             font-size: 1.1rem;
@@ -788,26 +976,44 @@
 
         .botao-favorito.favoritado {
             color: #ff4757;
-            border-color: rgba(255,71,87,0.3);
-            background: rgba(255,71,87,0.08);
+            border-color: rgba(255, 71, 87, 0.3);
+            background: rgba(255, 71, 87, 0.08);
             animation: heartBeat 0.6s ease;
         }
 
         @keyframes heartBeat {
-            0%,100%{transform:scale(1);}
-            25%{transform:scale(1.3);}
-            50%{transform:scale(1.1);}
-            75%{transform:scale(1.25);}
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            25% {
+                transform: scale(1.3);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            75% {
+                transform: scale(1.25);
+            }
         }
 
         .botao-favorito:hover:not(:disabled) {
             color: #ff4757;
-            border-color: rgba(255,71,87,0.5);
+            border-color: rgba(255, 71, 87, 0.5);
             transform: scale(1.2);
         }
 
-        /* ========== PAGINAÇÃO ========== */
-        .paginacao { display: flex; justify-content: center; gap: 8px; margin-top: 3rem; flex-wrap: wrap; }
+        .paginacao {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
 
         .botao-pagina {
             width: 42px;
@@ -824,7 +1030,8 @@
             justify-content: center;
         }
 
-        .botao-pagina.ativo, .botao-pagina:hover:not(:disabled) {
+        .botao-pagina.ativo,
+        .botao-pagina:hover:not(:disabled) {
             background: var(--accent);
             color: #0a0a0f;
             border-color: var(--accent);
@@ -832,7 +1039,6 @@
             transform: translateY(-5px) scale(1.1);
         }
 
-        /* ========== DEPOIMENTOS ========== */
         .secao-depoimentos {
             background: var(--bg-secondary);
             border-top: 1px solid var(--border);
@@ -873,9 +1079,19 @@
             box-shadow: var(--shadow-md);
         }
 
-        .texto-depoimento { color: var(--text-secondary); font-style: italic; margin-bottom: 1.8rem; line-height: 1.7; font-size: 0.95rem; }
+        .texto-depoimento {
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-bottom: 1.8rem;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
 
-        .autor-depoimento { display: flex; align-items: center; gap: 1rem; }
+        .autor-depoimento {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
 
         .avatar-autor {
             width: 50px;
@@ -890,14 +1106,23 @@
             flex-shrink: 0;
         }
 
-        .info-autor h4 { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; }
-        .info-autor p { color: var(--accent); font-size: 0.85rem; font-weight: 500; }
+        .info-autor h4 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .info-autor p {
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
 
         /* ========== MODAL ========== */
         .modal-carro {
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.88);
+            background: rgba(0, 0, 0, 0.88);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             display: flex;
@@ -910,7 +1135,10 @@
             padding: 1rem;
         }
 
-        .modal-carro.mostrar { opacity: 1; visibility: visible; }
+        .modal-carro.mostrar {
+            opacity: 1;
+            visibility: visible;
+        }
 
         .modal-carro-conteudo {
             background: var(--bg-secondary);
@@ -926,7 +1154,9 @@
             transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1.2);
         }
 
-        .modal-carro.mostrar .modal-carro-conteudo { transform: translateY(0) scale(1); }
+        .modal-carro.mostrar .modal-carro-conteudo {
+            transform: translateY(0) scale(1);
+        }
 
         .modal-cabecalho {
             position: sticky;
@@ -941,10 +1171,14 @@
             gap: 1rem;
         }
 
-        .modal-titulo { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; }
+        .modal-titulo {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
 
         .botao-fechar-modal {
-            background: rgba(255,255,255,0.06);
+            background: rgba(255, 255, 255, 0.06);
             border: 1px solid var(--border);
             color: #fff;
             width: 38px;
@@ -959,14 +1193,35 @@
             flex-shrink: 0;
         }
 
-        .botao-fechar-modal:hover { background: #e74c3c; border-color: #e74c3c; transform: rotate(90deg) scale(1.2); }
+        .botao-fechar-modal:hover {
+            background: #e74c3c;
+            border-color: #e74c3c;
+            transform: rotate(90deg) scale(1.2);
+        }
 
-        .modal-imagem-container { width: 100%; aspect-ratio: 16/9; overflow: hidden; }
-        .modal-imagem { width: 100%; height: 100%; object-fit: cover; animation: zoomIn 0.8s ease-out; }
+        .modal-imagem-container {
+            width: 100%;
+            aspect-ratio: 16/9;
+            overflow: hidden;
+        }
+
+        .modal-imagem {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: zoomIn 0.8s ease-out;
+        }
 
         @keyframes zoomIn {
-            from { transform: scale(1.2); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
+            from {
+                transform: scale(1.2);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
         }
 
         .modal-detalhes-grade {
@@ -986,20 +1241,53 @@
         }
 
         @keyframes slideLeft {
-            from { transform: translateX(-30px); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
+            from {
+                transform: translateX(-30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
         }
 
-        .detalhe-item:nth-child(1) { animation-delay: 0.05s; }
-        .detalhe-item:nth-child(2) { animation-delay: 0.1s; }
-        .detalhe-item:nth-child(3) { animation-delay: 0.15s; }
-        .detalhe-item:nth-child(4) { animation-delay: 0.2s; }
-        .detalhe-item:nth-child(5) { animation-delay: 0.25s; }
-        .detalhe-item:nth-child(6) { animation-delay: 0.3s; }
-        .detalhe-item:nth-child(7) { animation-delay: 0.35s; }
-        .detalhe-item:nth-child(8) { animation-delay: 0.4s; }
+        .detalhe-item:nth-child(1) {
+            animation-delay: 0.05s;
+        }
 
-        .detalhe-item:hover { background: rgba(248,180,0,0.05); transform: translateY(-5px) scale(1.02); }
+        .detalhe-item:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .detalhe-item:nth-child(3) {
+            animation-delay: 0.15s;
+        }
+
+        .detalhe-item:nth-child(4) {
+            animation-delay: 0.2s;
+        }
+
+        .detalhe-item:nth-child(5) {
+            animation-delay: 0.25s;
+        }
+
+        .detalhe-item:nth-child(6) {
+            animation-delay: 0.3s;
+        }
+
+        .detalhe-item:nth-child(7) {
+            animation-delay: 0.35s;
+        }
+
+        .detalhe-item:nth-child(8) {
+            animation-delay: 0.4s;
+        }
+
+        .detalhe-item:hover {
+            background: rgba(248, 180, 0, 0.05);
+            transform: translateY(-5px) scale(1.02);
+        }
 
         .detalhe-rotulo {
             color: var(--accent);
@@ -1010,7 +1298,10 @@
             margin-bottom: 0.3rem;
         }
 
-        .detalhe-valor { font-weight: 500; font-size: 1rem; }
+        .detalhe-valor {
+            font-weight: 500;
+            font-size: 1rem;
+        }
 
         .historia-secao {
             padding: 1.5rem;
@@ -1030,11 +1321,20 @@
             gap: 0.5rem;
         }
 
-        .historia-texto { color: var(--text-secondary); line-height: 1.8; }
+        .historia-texto {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
 
-        .modal-acoes { display: flex; gap: 1rem; padding: 0 1.5rem 1.5rem; flex-wrap: wrap; }
+        .modal-acoes {
+            display: flex;
+            gap: 1rem;
+            padding: 0 1.5rem 1.5rem;
+            flex-wrap: wrap;
+        }
 
-        .modal-botao-favorito, .modal-botao-fechar {
+        .modal-botao-favorito,
+        .modal-botao-fechar {
             padding: 0.8rem 1.5rem;
             border-radius: 50px;
             font-weight: 600;
@@ -1056,26 +1356,35 @@
         }
 
         .modal-botao-favorito.favoritado {
-            border-color: rgba(255,71,87,0.4);
+            border-color: rgba(255, 71, 87, 0.4);
             color: #ff4757;
-            background: rgba(255,71,87,0.06);
+            background: rgba(255, 71, 87, 0.06);
         }
 
-        .modal-botao-favorito:hover { background: var(--accent); color: #0a0a0f; border-color: var(--accent); }
+        .modal-botao-favorito:hover {
+            background: var(--accent);
+            color: #0a0a0f;
+            border-color: var(--accent);
+        }
 
         .modal-botao-fechar {
             flex: 1;
             min-width: 100px;
             justify-content: center;
-            background: rgba(255,255,255,0.05);
+            background: rgba(255, 255, 255, 0.05);
             color: #fff;
             border: 1px solid var(--border);
         }
 
-        .modal-botao-fechar:hover { background: rgba(255,255,255,0.12); }
+        .modal-botao-fechar:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
 
         /* ========== MODAL AUTENTICAÇÃO ========== */
-        .abas-autenticacao { display: flex; border-bottom: 1px solid var(--border); }
+        .abas-autenticacao {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+        }
 
         .aba-autenticacao {
             flex: 1;
@@ -1092,7 +1401,9 @@
             position: relative;
         }
 
-        .aba-autenticacao.ativa { color: var(--accent); }
+        .aba-autenticacao.ativa {
+            color: var(--accent);
+        }
 
         .aba-autenticacao.ativa::after {
             content: '';
@@ -1105,9 +1416,13 @@
             border-radius: 2px;
         }
 
-        .formulario-autenticacao { padding: 1.5rem; }
+        .formulario-autenticacao {
+            padding: 1.5rem;
+        }
 
-        .grupo-formulario { margin-bottom: 1.2rem; }
+        .grupo-formulario {
+            margin-bottom: 1.2rem;
+        }
 
         .grupo-formulario label {
             display: block;
@@ -1147,11 +1462,11 @@
             transition: var(--transition);
             font-family: var(--font-primary);
             font-size: 1rem;
-            box-shadow: 0 4px 16px rgba(248,180,0,0.2);
+            box-shadow: 0 4px 16px rgba(248, 180, 0, 0.2);
         }
 
         .botao-enviar-autenticacao:hover {
-            box-shadow: 0 8px 28px rgba(248,180,0,0.4);
+            box-shadow: 0 8px 28px rgba(248, 180, 0, 0.4);
             transform: translateY(-2px);
         }
 
@@ -1165,15 +1480,15 @@
         }
 
         .mensagem-autenticacao.sucesso {
-            background: rgba(46,204,113,0.1);
+            background: rgba(46, 204, 113, 0.1);
             color: #2ecc71;
-            border: 1px solid rgba(46,204,113,0.2);
+            border: 1px solid rgba(46, 204, 113, 0.2);
         }
 
         .mensagem-autenticacao.erro {
-            background: rgba(231,76,60,0.1);
+            background: rgba(231, 76, 60, 0.1);
             color: #e74c3c;
-            border: 1px solid rgba(231,76,60,0.2);
+            border: 1px solid rgba(231, 76, 60, 0.2);
         }
 
         /* ========== FOOTER ========== */
@@ -1193,7 +1508,11 @@
             gap: 2rem;
         }
 
-        .rodape-logo { font-family: var(--font-display); font-weight: 800; font-size: 2rem; }
+        .rodape-logo {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 2rem;
+        }
 
         .rodape-logo span {
             background: linear-gradient(135deg, var(--accent), #ffd54f);
@@ -1202,12 +1521,28 @@
             background-clip: text;
         }
 
-        .rodape-links { display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center; }
+        .rodape-links {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
 
-        .rodape-links a { color: var(--text-muted); text-decoration: none; transition: color 0.3s; font-weight: 500; }
-        .rodape-links a:hover { color: var(--accent); }
+        .rodape-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
 
-        .icones-sociais { display: flex; gap: 1.5rem; }
+        .rodape-links a:hover {
+            color: var(--accent);
+        }
+
+        .icones-sociais {
+            display: flex;
+            gap: 1.5rem;
+        }
 
         .icones-sociais a {
             color: var(--text-secondary);
@@ -1238,48 +1573,128 @@
             width: 100%;
         }
 
-        /* ========== RESPONSIVO ========== */
-        @media (max-width: 1200px) {
-            .menu-hamburguer { display: flex; }
-            .secao-usuario { display: none; }
+        @media (min-width: 1601px) {
+
+            .header-direita .avatar-usuario,
+            .header-direita .botao-autenticacao {
+                display: flex;
+            }
         }
 
-        @media (min-width: 1201px) {
-            .menu-hamburguer { display: none; }
-            .secao-usuario { display: flex; }
+        @media (max-width: 1600px) {
+
+            .header-direita .avatar-usuario,
+            .header-direita .botao-autenticacao {
+                display: none;
+            }
         }
 
         @media (max-width: 992px) {
-            .carros-container { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+            .carros-container {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
         }
 
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2rem; }
-            .carros-container { grid-template-columns: 1fr; }
-            .contador-container { flex-direction: column; align-items: center; gap: 1.5rem; }
-            .contador-item { max-width: 100%; width: 100%; }
-            .botao-carrossel { width: 38px; height: 38px; font-size: 1rem; }
-            .botao-anterior { left: 10px; }
-            .botao-proximo { right: 10px; }
-            .modal-detalhes-grade { grid-template-columns: 1fr 1fr; }
-            .carrossel-legenda { padding: 2.5rem 1.5rem 1.2rem; }
-            .carrossel-legenda h3 { font-size: 1.4rem; }
-            .carrossel-legenda p { font-size: 0.9rem; }
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .carros-container {
+                grid-template-columns: 1fr;
+            }
+
+            .contador-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 1.5rem;
+            }
+
+            .contador-item {
+                max-width: 100%;
+                width: 100%;
+            }
+
+            .botao-carrossel {
+                width: 38px;
+                height: 38px;
+                font-size: 1rem;
+            }
+
+            .botao-anterior {
+                left: 10px;
+            }
+
+            .botao-proximo {
+                right: 10px;
+            }
+
+            .modal-detalhes-grade {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .carrossel-legenda {
+                padding: 2.5rem 1.5rem 1.2rem;
+            }
+
+            .carrossel-legenda h3 {
+                font-size: 1.4rem;
+            }
+
+            .carrossel-legenda p {
+                font-size: 0.9rem;
+            }
+
+            .menu-lateral {
+                width: 100%;
+                max-width: 100vw;
+            }
         }
 
         @media (max-width: 480px) {
-            .hero h1 { font-size: 1.7rem; }
-            .modal-detalhes-grade { grid-template-columns: 1fr; }
-            .modal-acoes { flex-direction: column; }
-            .modal-botao-favorito, .modal-botao-fechar { width: 100%; justify-content: center; }
-            .rodape-links { flex-direction: column; gap: 0.8rem; align-items: center; }
-            .botao-cta { padding: 0.8rem 2rem; font-size: 0.95rem; }
-            .carrossel-legenda { padding: 2rem 1rem 1rem; }
-            .carrossel-legenda h3 { font-size: 1.2rem; }
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+
+            .modal-detalhes-grade {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-acoes {
+                flex-direction: column;
+            }
+
+            .modal-botao-favorito,
+            .modal-botao-fechar {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .rodape-links {
+                flex-direction: column;
+                gap: 0.8rem;
+                align-items: center;
+            }
+
+            .botao-cta {
+                padding: 0.8rem 2rem;
+                font-size: 0.95rem;
+            }
+
+            .carrossel-legenda {
+                padding: 2rem 1rem 1rem;
+            }
+
+            .carrossel-legenda h3 {
+                font-size: 1.2rem;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
+
+            *,
+            *::before,
+            *::after {
                 animation-duration: 0.01ms !important;
                 animation-iteration-count: 1 !important;
                 transition-duration: 0.01ms !important;
@@ -1287,6 +1702,7 @@
         }
     </style>
 </head>
+
 <body>
     <div id="particulas-js"></div>
 
@@ -1295,7 +1711,7 @@
             <div class="logo-icone"><i class="fas fa-car"></i></div>
             <span class="logo-texto">Máquinas Icônicas</span>
         </div>
-        <div class="secao-usuario">
+        <div class="header-direita">
             <div class="avatar-usuario" id="avatarUsuarioDesktop" title="Não logado"><i class="fas fa-user"></i></div>
             <button class="botao-autenticacao" id="botaoAutenticacaoDesktop">Entrar / Registrar</button>
         </div>
@@ -1310,15 +1726,18 @@
                 <div class="email-usuario" id="emailUsuarioMobile">Faça login para personalizar</div>
             </div>
             <ul class="menu-nav" id="menuNav">
-                <li><a href="#inicio" class="link-menu ativo" data-secao="inicio"><i class="fas fa-home"></i>Início</a></li>
-                <li><a href="#destaques" class="link-menu" data-secao="destaques"><i class="fas fa-star"></i>Destaques</a></li>
+                <li><a href="#inicio" class="link-menu ativo" data-secao="inicio"><i class="fas fa-home"></i>Início</a>
+                </li>
+                <li><a href="#destaques" class="link-menu" data-secao="destaques"><i
+                            class="fas fa-star"></i>Destaques</a></li>
                 <li class="item-catalogo">
                     <a href="#catalogo" class="link-menu" id="alternarCatalogo" data-secao="catalogo">
                         <i class="fas fa-car"></i>Catálogo
                         <i class="fas fa-chevron-down seta-submenu"></i>
                     </a>
                     <ul class="catalogo-submenu" id="submenuCatalogo">
-                        <li><a href="#" class="link-marca-catalogo" data-filtro="todos"><i class="fas fa-car-side"></i>Todos os Carros</a></li>
+                        <li><a href="#" class="link-marca-catalogo" data-filtro="todos"><i
+                                    class="fas fa-car-side"></i>Todos os Carros</a></li>
                         <li><a href="#" class="link-marca-catalogo" data-filtro="Ford">Ford</a></li>
                         <li><a href="#" class="link-marca-catalogo" data-filtro="Chevrolet">Chevrolet</a></li>
                         <li><a href="#" class="link-marca-catalogo" data-filtro="Volkswagen">Volkswagen</a></li>
@@ -1333,20 +1752,25 @@
                         <li><a href="#" class="link-marca-catalogo" data-filtro="Lancia">Lancia</a></li>
                         <li><a href="#" class="link-marca-catalogo" data-filtro="Audi">Audi</a></li>
                         <li><a href="#" class="link-marca-catalogo" data-filtro="De Tomaso">De Tomaso</a></li>
-                        <li><a href="#" class="link-marca-catalogo" data-filtro="favoritos" id="favoritosMobile"><i class="fas fa-heart"></i>Meus Favoritos</a></li>
+                        <li><a href="#" class="link-marca-catalogo" data-filtro="favoritos" id="favoritosMobile"><i
+                                    class="fas fa-heart"></i>Meus Favoritos</a></li>
                     </ul>
                 </li>
-                <li><a href="#depoimentos" class="link-menu" data-secao="depoimentos"><i class="fas fa-comment"></i>Depoimentos</a></li>
-                <li><a href="#sobre" class="link-menu" data-secao="sobre"><i class="fas fa-info-circle"></i>Sobre</a></li>
+                <li><a href="#depoimentos" class="link-menu" data-secao="depoimentos"><i
+                            class="fas fa-comment"></i>Depoimentos</a></li>
+                <li><a href="#sobre" class="link-menu" data-secao="sobre"><i class="fas fa-info-circle"></i>Sobre</a>
+                </li>
             </ul>
-            <button class="botao-login-menu" id="botaoLoginMenu"><i class="fas fa-sign-in-alt"></i> Entrar / Registrar</button>
+            <button class="botao-login-menu" id="botaoLoginMenu"><i class="fas fa-sign-in-alt"></i> Entrar /
+                Registrar</button>
         </div>
     </header>
 
     <section class="hero" id="inicio">
         <div class="hero-conteudo">
             <h1>Descubra as <span>Máquinas Icônicas</span> da História</h1>
-            <p>Explore nossa coleção exclusiva dos carros mais marcantes de todas as épocas. Cada veículo conta uma história única de inovação, design e paixão automotiva.</p>
+            <p>Explore nossa coleção exclusiva dos carros mais marcantes de todas as épocas. Cada veículo conta uma
+                história única de inovação, design e paixão automotiva.</p>
             <a href="#catalogo" class="botao-cta">Explorar Coleção</a>
         </div>
     </section>
@@ -1372,8 +1796,10 @@
         <h2 class="titulo-secao">Carros <span>Em Destaque</span></h2>
         <div class="carrossel">
             <div class="carrossel-trilha" id="trilhaCarrossel"></div>
-            <button class="botao-carrossel botao-anterior" id="botaoAnterior"><i class="fas fa-chevron-left"></i></button>
-            <button class="botao-carrossel botao-proximo" id="botaoProximo"><i class="fas fa-chevron-right"></i></button>
+            <button class="botao-carrossel botao-anterior" id="botaoAnterior"><i
+                    class="fas fa-chevron-left"></i></button>
+            <button class="botao-carrossel botao-proximo" id="botaoProximo"><i
+                    class="fas fa-chevron-right"></i></button>
             <div class="carrossel-pontos" id="pontosCarrossel"></div>
         </div>
     </section>
@@ -1388,24 +1814,36 @@
         <h2 class="titulo-secao">O que dizem os <span>Entusiastas</span></h2>
         <div class="depoimentos-container">
             <div class="cartao-depoimento">
-                <p class="texto-depoimento">"Como colecionador há mais de 20 anos, posso afirmar que o site Máquinas Icônicas possui uma das melhores curadorias de carros clássicos na internet."</p>
+                <p class="texto-depoimento">"Como colecionador há mais de 20 anos, posso afirmar que o site Máquinas
+                    Icônicas possui uma das melhores curadorias de carros clássicos na internet."</p>
                 <div class="autor-depoimento">
                     <div class="avatar-autor">RC</div>
-                    <div class="info-autor"><h4>Ricardo Carvalho</h4><p>Colecionador e Restaurador</p></div>
+                    <div class="info-autor">
+                        <h4>Ricardo Carvalho</h4>
+                        <p>Colecionador e Restaurador</p>
+                    </div>
                 </div>
             </div>
             <div class="cartao-depoimento">
-                <p class="texto-depoimento">"Sou jornalista especializada em automóveis e utilizo este site como referência. A profundidade histórica é excepcional."</p>
+                <p class="texto-depoimento">"Sou jornalista especializada em automóveis e utilizo este site como
+                    referência. A profundidade histórica é excepcional."</p>
                 <div class="autor-depoimento">
                     <div class="avatar-autor">AS</div>
-                    <div class="info-autor"><h4>Amanda Silva</h4><p>Jornalista Automotiva</p></div>
+                    <div class="info-autor">
+                        <h4>Amanda Silva</h4>
+                        <p>Jornalista Automotiva</p>
+                    </div>
                 </div>
             </div>
             <div class="cartao-depoimento">
-                <p class="texto-depoimento">"Encontrei informações detalhadas sobre um Mustang 1967 que estava restaurando. As especificações me ajudaram a finalizar o projeto."</p>
+                <p class="texto-depoimento">"Encontrei informações detalhadas sobre um Mustang 1967 que estava
+                    restaurando. As especificações me ajudaram a finalizar o projeto."</p>
                 <div class="autor-depoimento">
                     <div class="avatar-autor">MS</div>
-                    <div class="info-autor"><h4>Marcos Souza</h4><p>Mecânico Especializado</p></div>
+                    <div class="info-autor">
+                        <h4>Marcos Souza</h4>
+                        <p>Mecânico Especializado</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1454,16 +1892,22 @@
             </div>
             <div class="formulario-autenticacao">
                 <form id="formularioLogin">
-                    <div class="grupo-formulario"><label for="emailLogin">E-mail</label><input type="email" id="emailLogin" required autocomplete="email"></div>
-                    <div class="grupo-formulario"><label for="senhaLogin">Senha</label><input type="password" id="senhaLogin" required autocomplete="current-password"></div>
+                    <div class="grupo-formulario"><label for="emailLogin">E-mail</label><input type="email"
+                            id="emailLogin" required autocomplete="email"></div>
+                    <div class="grupo-formulario"><label for="senhaLogin">Senha</label><input type="password"
+                            id="senhaLogin" required autocomplete="current-password"></div>
                     <button type="submit" class="botao-enviar-autenticacao">Entrar</button>
                     <div class="mensagem-autenticacao" id="mensagemLogin"></div>
                 </form>
                 <form id="formularioRegistro" style="display:none;">
-                    <div class="grupo-formulario"><label for="nomeRegistro">Nome</label><input type="text" id="nomeRegistro" required autocomplete="name"></div>
-                    <div class="grupo-formulario"><label for="emailRegistro">E-mail</label><input type="email" id="emailRegistro" required autocomplete="email"></div>
-                    <div class="grupo-formulario"><label for="senhaRegistro">Senha</label><input type="password" id="senhaRegistro" required autocomplete="new-password"></div>
-                    <div class="grupo-formulario"><label for="confirmarSenhaRegistro">Confirmar Senha</label><input type="password" id="confirmarSenhaRegistro" required autocomplete="new-password"></div>
+                    <div class="grupo-formulario"><label for="nomeRegistro">Nome</label><input type="text"
+                            id="nomeRegistro" required autocomplete="name"></div>
+                    <div class="grupo-formulario"><label for="emailRegistro">E-mail</label><input type="email"
+                            id="emailRegistro" required autocomplete="email"></div>
+                    <div class="grupo-formulario"><label for="senhaRegistro">Senha</label><input type="password"
+                            id="senhaRegistro" required autocomplete="new-password"></div>
+                    <div class="grupo-formulario"><label for="confirmarSenhaRegistro">Confirmar Senha</label><input
+                            type="password" id="confirmarSenhaRegistro" required autocomplete="new-password"></div>
                     <button type="submit" class="botao-enviar-autenticacao">Criar Conta</button>
                     <div class="mensagem-autenticacao" id="mensagemRegistro"></div>
                 </form>
@@ -1473,7 +1917,7 @@
 
     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
     <script>
-        // ============ DADOS ============
+        
         const carros = [
             { id: 1, modelo: "Ford Mustang GT 1967", marca: "Ford", anoFabricacao: "1967", anoModelo: "1967/1968", motor: "V8 4.7L (289 cu in)", transmissao: "Manual 4 velocidades", combustivel: "Gasolina", potencia: "271 HP", torque: "412 Nm", historia: "O Ford Mustang GT 1967 representa o auge da primeira geração do muscle car americano. Com seu design icônico e desempenho impressionante, tornou-se um símbolo da cultura automotiva dos anos 60.", imagem: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663286268867/kRgpuedajbiCQsYv.jpg" },
             { id: 2, modelo: "Chevrolet Camaro SS 1969", marca: "Chevrolet", anoFabricacao: "1969", anoModelo: "1969", motor: "V8 5.7L (350 cu in)", transmissao: "Manual 4 velocidades", combustivel: "Gasolina", potencia: "295 HP", torque: "515 Nm", historia: "O Chevrolet Camaro SS 1969 é considerado por muitos entusiastas como o melhor Camaro de todos os tempos. Com seu design agressivo, foi a resposta da Chevrolet ao Ford Mustang.", imagem: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663286268867/llWaaIqKdlUgcdQn.webp" },
@@ -1504,7 +1948,6 @@
             { id: 27, modelo: "De Tomaso Pantera 1971", marca: "De Tomaso", anoFabricacao: "1971", anoModelo: "1971", motor: "V8 5.8L (Ford Cleveland)", transmissao: "Manual 5 velocidades (ZF)", combustivel: "Gasolina", potencia: "330 HP", torque: "466 Nm", historia: "O De Tomaso Pantera une design italiano e força americana.", imagem: "https://images.mecum.com/image/upload/c_fill,f_auto,g_center,q_80,w_1600,h_899/v1749216586/auctions/CA25/1148669/685906.jpg?" }
         ];
 
-        // ============ ESTADO ============
         let usuarioAtual = null;
         let favoritosCarros = [];
         let filtroAtual = 'todos';
@@ -1513,7 +1956,6 @@
         let menuAberto = false;
         let catalogoExpandido = false;
 
-        // ============ ELEMENTOS DOM ============
         const menuHamburguer = document.getElementById('menuHamburguer');
         const menuLateral = document.getElementById('menuLateral');
         const menuOverlay = document.getElementById('menuOverlay');
@@ -1529,7 +1971,6 @@
         const linksMarcaCatalogo = document.querySelectorAll('.link-marca-catalogo');
         const setaSubmenu = document.querySelector('.seta-submenu');
 
-        // ============ INICIALIZAÇÃO ============
         document.addEventListener('DOMContentLoaded', () => {
             iniciarParticulas();
             carregarDadosUsuario();
@@ -1540,6 +1981,8 @@
             iniciarContadores();
             configurarMenuHamburguer();
             configurarObservadorSecaoAtiva();
+
+            console.log('Menu hamburguer display:', window.getComputedStyle(menuHamburguer).display);
         });
 
         function iniciarParticulas() {
@@ -1566,14 +2009,14 @@
             document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuAberto) fecharMenu(); });
             linksMenu.forEach(link => {
                 if (link.id !== 'alternarCatalogo') {
-                    link.addEventListener('click', function(e) { e.preventDefault(); navegarParaSecao(this.dataset.secao); fecharMenu(); });
+                    link.addEventListener('click', function (e) { e.preventDefault(); navegarParaSecao(this.dataset.secao); fecharMenu(); });
                 }
             });
             botaoLoginMenu.addEventListener('click', lidarCliqueBotaoAutenticacao);
             botaoAutenticacaoDesktop.addEventListener('click', lidarCliqueBotaoAutenticacao);
-            alternarCatalogo.addEventListener('click', function(e) { e.preventDefault(); e.stopPropagation(); alternarSubmenuCatalogo(); });
+            alternarCatalogo.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); alternarSubmenuCatalogo(); });
             linksMarcaCatalogo.forEach(link => {
-                link.addEventListener('click', function(e) {
+                link.addEventListener('click', function (e) {
                     e.preventDefault();
                     const filtro = this.dataset.filtro;
                     if (filtro === 'favoritos' && !usuarioAtual) { mostrarModalAutenticacao(); fecharMenu(); return; }
@@ -1584,9 +2027,30 @@
             });
         }
 
-        function alternarMenu() { menuAberto ? fecharMenu() : abrirMenu(); }
-        function abrirMenu() { menuAberto = true; menuHamburguer.classList.add('ativo'); menuHamburguer.setAttribute('aria-expanded', 'true'); menuLateral.classList.add('ativo'); menuOverlay.classList.add('ativo'); document.body.style.overflow = 'hidden'; atualizarInfoUsuarioNoMenu(); }
-        function fecharMenu() { menuAberto = false; menuHamburguer.classList.remove('ativo'); menuHamburguer.setAttribute('aria-expanded', 'false'); menuLateral.classList.remove('ativo'); menuOverlay.classList.remove('ativo'); document.body.style.overflow = ''; if (catalogoExpandido) fecharSubmenuCatalogo(); }
+        function alternarMenu() {
+            console.log('Alternar menu chamado. menuAberto:', menuAberto);
+            menuAberto ? fecharMenu() : abrirMenu();
+        }
+        function abrirMenu() {
+            console.log('Abrindo menu');
+            menuAberto = true;
+            menuHamburguer.classList.add('ativo');
+            menuHamburguer.setAttribute('aria-expanded', 'true');
+            menuLateral.classList.add('ativo');
+            menuOverlay.classList.add('ativo');
+            document.body.style.overflow = 'hidden';
+            atualizarInfoUsuarioNoMenu();
+        }
+        function fecharMenu() {
+            console.log('Fechando menu');
+            menuAberto = false;
+            menuHamburguer.classList.remove('ativo');
+            menuHamburguer.setAttribute('aria-expanded', 'false');
+            menuLateral.classList.remove('ativo');
+            menuOverlay.classList.remove('ativo');
+            document.body.style.overflow = '';
+            if (catalogoExpandido) fecharSubmenuCatalogo();
+        }
         function alternarSubmenuCatalogo() { catalogoExpandido ? fecharSubmenuCatalogo() : abrirSubmenuCatalogo(); }
         function abrirSubmenuCatalogo() { catalogoExpandido = true; submenuCatalogo.classList.add('expandido'); setaSubmenu.classList.add('girada'); }
         function fecharSubmenuCatalogo() { catalogoExpandido = false; submenuCatalogo.classList.remove('expandido'); setaSubmenu.classList.remove('girada'); }
@@ -1670,7 +2134,7 @@
             let slideAtual = 0;
             const totalSlides = carrosDestaque.length;
 
-            window.irParaSlide = function(indice) {
+            window.irParaSlide = function (indice) {
                 slideAtual = indice;
                 trilha.style.transform = `translateX(-${slideAtual * 100}%)`;
                 document.querySelectorAll('.ponto').forEach((p, i) => p.classList.toggle('ativo', i === indice));
@@ -1691,7 +2155,7 @@
             container.innerHTML = '';
 
             if (carrosFiltrados.length === 0) {
-                container.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:4rem 2rem;background:var(--bg-card);border-radius:var(--radius-lg);border:1px solid var(--border);"><i class="fas fa-car" style="font-size:3rem;color:var(--accent);opacity:0.4;margin-bottom:1rem;"></i><h3 style="font-family:var(--font-display);margin-bottom:0.5rem;">${filtroAtual==='favoritos'?'Nenhum carro favoritado':'Nenhum carro encontrado'}</h3><p style="color:var(--text-muted);">${filtroAtual==='favoritos'?'Adicione carros aos seus favoritos!':'Tente selecionar outra marca.'}</p>${filtroAtual==='favoritos'&&!usuarioAtual?'<button class="botao-cta" style="margin-top:1.5rem;" id="botaoIrParaLogin">Fazer Login</button>':''}</div>`;
+                container.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:4rem 2rem;background:var(--bg-card);border-radius:var(--radius-lg);border:1px solid var(--border);"><i class="fas fa-car" style="font-size:3rem;color:var(--accent);opacity:0.4;margin-bottom:1rem;"></i><h3 style="font-family:var(--font-display);margin-bottom:0.5rem;">${filtroAtual === 'favoritos' ? 'Nenhum carro favoritado' : 'Nenhum carro encontrado'}</h3><p style="color:var(--text-muted);">${filtroAtual === 'favoritos' ? 'Adicione carros aos seus favoritos!' : 'Tente selecionar outra marca.'}</p>${filtroAtual === 'favoritos' && !usuarioAtual ? '<button class="botao-cta" style="margin-top:1.5rem;" id="botaoIrParaLogin">Fazer Login</button>' : ''}</div>`;
                 if (filtroAtual === 'favoritos' && !usuarioAtual) document.getElementById('botaoIrParaLogin').addEventListener('click', mostrarModalAutenticacao);
                 paginacao.innerHTML = ''; return;
             }
@@ -1700,7 +2164,7 @@
                 const favoritado = favoritosCarros.includes(car.id);
                 const cartao = document.createElement('div');
                 cartao.className = 'cartao-carro';
-                cartao.innerHTML = `<div class="imagem-carro"><img src="${car.imagem}" alt="${car.modelo}" loading="lazy"></div><div class="info-carro"><div class="cabecalho-carro"><h3 class="modelo-carro">${car.modelo}</h3><span class="ano-carro">${car.anoFabricacao}</span></div><p class="marca-carro">${car.marca}</p><p class="descricao-carro">${car.historia.substring(0, 150)}...</p><div class="acoes-carro"><button class="botao-detalhes" data-car-id="${car.id}">Ver Detalhes</button><button class="botao-favorito ${favoritado?'favoritado':''}" data-car-id="${car.id}" ${!usuarioAtual?'disabled title="Faça login para favoritar"':''}><i class="fas fa-heart"></i></button></div></div>`;
+                cartao.innerHTML = `<div class="imagem-carro"><img src="${car.imagem}" alt="${car.modelo}" loading="lazy"></div><div class="info-carro"><div class="cabecalho-carro"><h3 class="modelo-carro">${car.modelo}</h3><span class="ano-carro">${car.anoFabricacao}</span></div><p class="marca-carro">${car.marca}</p><p class="descricao-carro">${car.historia.substring(0, 150)}...</p><div class="acoes-carro"><button class="botao-detalhes" data-car-id="${car.id}">Ver Detalhes</button><button class="botao-favorito ${favoritado ? 'favoritado' : ''}" data-car-id="${car.id}" ${!usuarioAtual ? 'disabled title="Faça login para favoritar"' : ''}><i class="fas fa-heart"></i></button></div></div>`;
                 container.appendChild(cartao);
             });
             renderizarPaginacao(totalPaginas);
@@ -1717,15 +2181,15 @@
             btnAnterior.addEventListener('click', () => { if (paginaAtual > 1) { paginaAtual--; renderizarCarros(); document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' }); } });
             paginacao.appendChild(btnAnterior);
             let ini = Math.max(1, paginaAtual - 2); let fim = Math.min(totalPaginas, ini + 4); if (fim - ini < 4) ini = Math.max(1, fim - 4);
-            for (let i = ini; i <= fim; i++) { const btn = document.createElement('button'); btn.className = `botao-pagina ${i===paginaAtual?'ativo':''}`; btn.textContent = i; btn.addEventListener('click', () => { paginaAtual = i; renderizarCarros(); document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' }); }); paginacao.appendChild(btn); }
+            for (let i = ini; i <= fim; i++) { const btn = document.createElement('button'); btn.className = `botao-pagina ${i === paginaAtual ? 'ativo' : ''}`; btn.textContent = i; btn.addEventListener('click', () => { paginaAtual = i; renderizarCarros(); document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' }); }); paginacao.appendChild(btn); }
             const btnProximo = document.createElement('button'); btnProximo.className = 'botao-pagina'; btnProximo.innerHTML = '<i class="fas fa-chevron-right"></i>'; btnProximo.disabled = paginaAtual === totalPaginas;
             btnProximo.addEventListener('click', () => { if (paginaAtual < totalPaginas) { paginaAtual++; renderizarCarros(); document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' }); } });
             paginacao.appendChild(btnProximo);
         }
 
         function adicionarEventosCartoesCarro() {
-            document.querySelectorAll('.botao-detalhes').forEach(btn => btn.addEventListener('click', function() { mostrarDetalhesCarro(parseInt(this.dataset.carId)); }));
-            document.querySelectorAll('.botao-favorito').forEach(btn => btn.addEventListener('click', function(e) { e.stopPropagation(); if (!usuarioAtual) { mostrarModalAutenticacao(); return; } alternarFavorito(parseInt(this.dataset.carId)); }));
+            document.querySelectorAll('.botao-detalhes').forEach(btn => btn.addEventListener('click', function () { mostrarDetalhesCarro(parseInt(this.dataset.carId)); }));
+            document.querySelectorAll('.botao-favorito').forEach(btn => btn.addEventListener('click', function (e) { e.stopPropagation(); if (!usuarioAtual) { mostrarModalAutenticacao(); return; } alternarFavorito(parseInt(this.dataset.carId)); }));
         }
 
         function atualizarBotoesFavorito() {
@@ -1743,13 +2207,13 @@
             const modal = document.getElementById('modalCarro'); const titulo = document.getElementById('tituloModalCarro'); const corpo = document.getElementById('corpoModalCarro');
             const fav = favoritosCarros.includes(carId);
             titulo.textContent = car.modelo;
-            corpo.innerHTML = `<div class="modal-imagem-container"><img src="${car.imagem}" alt="${car.modelo}" class="modal-imagem" onerror="this.src='https://via.placeholder.com/800x400/1a1a25/f8b400?text=${encodeURIComponent(car.modelo)}'"></div><div class="modal-detalhes-grade"><div class="detalhe-item"><div class="detalhe-rotulo">Marca</div><div class="detalhe-valor">${car.marca}</div></div><div class="detalhe-item"><div class="detalhe-rotulo">Ano</div><div class="detalhe-valor">${car.anoFabricacao}</div></div><div class="detalhe-item"><div class="detalhe-rotulo">Motor</div><div class="detalhe-valor">${car.motor}</div></div><div class="detalhe-item"><div class="detalhe-rotulo">Potência</div><div class="detalhe-valor">${car.potencia}</div></div><div class="detalhe-item"><div class="detalhe-rotulo">Torque</div><div class="detalhe-valor">${car.torque}</div></div><div class="detalhe-item"><div class="detalhe-rotulo">Transmissão</div><div class="detalhe-valor">${car.transmissao}</div></div><div class="detalhe-item"><div class="detalhe-rotulo">Combustível</div><div class="detalhe-valor">${car.combustivel}</div></div><div class="detalhe-item"><div class="detalhe-rotulo">Ano/Modelo</div><div class="detalhe-valor">${car.anoModelo}</div></div></div><div class="historia-secao"><h4 class="historia-titulo"><i class="fas fa-history"></i> História</h4><p class="historia-texto">${car.historia}</p></div><div class="modal-acoes"><button class="modal-botao-favorito ${fav?'favoritado':''}" id="botaoFavoritoModal"><i class="fas fa-heart"></i><span>${fav?'Remover dos Favoritos':'Adicionar aos Favoritos'}</span></button><button class="modal-botao-fechar" id="botaoFecharModalAcoes"><i class="fas fa-times"></i> Fechar</button></div>`;
+            corpo.innerHTML = `<div class="modal-imagem-container"><img src="${car.imagem}" alt="${car.modelo}" class="modal-imagem" onerror="this.src='https://via.placeholder.com/800x400/1a1a25/f8b400?text=${encodeURIComponent(car.modelo)}'"></div><div class="modal-detalhes-grade"><div class="detalhe-item"><div class="detalhe-rotulo">Marca</div><div class="detalhe-valor">${car.marca}</div></div><div class="detalhe-item"><div class="detalhe-rotulo">Ano</div><div class="detalhe-valor">${car.anoFabricacao}</div></div><div class="detalhe-item"><div class="detalhe-rotulo">Motor</div><div class="detalhe-valor">${car.motor}</div></div><div class="detalhe-item"><div class="detalhe-rotulo">Potência</div><div class="detalhe-valor">${car.potencia}</div></div><div class="detalhe-item"><div class="detalhe-rotulo">Torque</div><div class="detalhe-valor">${car.torque}</div></div><div class="detalhe-item"><div class="detalhe-rotulo">Transmissão</div><div class="detalhe-valor">${car.transmissao}</div></div><div class="detalhe-item"><div class="detalhe-rotulo">Combustível</div><div class="detalhe-valor">${car.combustivel}</div></div><div class="detalhe-item"><div class="detalhe-rotulo">Ano/Modelo</div><div class="detalhe-valor">${car.anoModelo}</div></div></div><div class="historia-secao"><h4 class="historia-titulo"><i class="fas fa-history"></i> História</h4><p class="historia-texto">${car.historia}</p></div><div class="modal-acoes"><button class="modal-botao-favorito ${fav ? 'favoritado' : ''}" id="botaoFavoritoModal"><i class="fas fa-heart"></i><span>${fav ? 'Remover dos Favoritos' : 'Adicionar aos Favoritos'}</span></button><button class="modal-botao-fechar" id="botaoFecharModalAcoes"><i class="fas fa-times"></i> Fechar</button></div>`;
             modal.classList.add('mostrar'); document.body.style.overflow = 'hidden';
-            document.getElementById('botaoFavoritoModal').addEventListener('click', function() { if (!usuarioAtual) { mostrarModalAutenticacao(); modal.classList.remove('mostrar'); document.body.style.overflow = ''; return; } alternarFavorito(carId); const novoFav = favoritosCarros.includes(carId); this.classList.toggle('favoritado', novoFav); this.querySelector('span').textContent = novoFav ? 'Remover dos Favoritos' : 'Adicionar aos Favoritos'; });
+            document.getElementById('botaoFavoritoModal').addEventListener('click', function () { if (!usuarioAtual) { mostrarModalAutenticacao(); modal.classList.remove('mostrar'); document.body.style.overflow = ''; return; } alternarFavorito(carId); const novoFav = favoritosCarros.includes(carId); this.classList.toggle('favoritado', novoFav); this.querySelector('span').textContent = novoFav ? 'Remover dos Favoritos' : 'Adicionar aos Favoritos'; });
             const fecharFn = () => { modal.classList.remove('mostrar'); document.body.style.overflow = ''; };
             document.getElementById('botaoFecharModalAcoes').addEventListener('click', fecharFn);
             document.getElementById('fecharModalCarro').addEventListener('click', fecharFn);
-            modal.addEventListener('click', function(e) { if (e.target === modal) fecharFn(); });
+            modal.addEventListener('click', function (e) { if (e.target === modal) fecharFn(); });
         }
 
         function alternarFavorito(carId) {
@@ -1768,12 +2232,12 @@
         function configurarEventos() {
             document.getElementById('abaLogin').addEventListener('click', mostrarFormularioLogin);
             document.getElementById('abaRegistro').addEventListener('click', mostrarFormularioRegistro);
-            document.getElementById('formularioLogin').addEventListener('submit', function(e) { e.preventDefault(); const email = document.getElementById('emailLogin').value; const senha = document.getElementById('senhaLogin').value; const msg = document.getElementById('mensagemLogin'); const usuario = window.usuarios.find(u => u.email === email && u.senha === senha); if (usuario) { usuarioAtual = { nome: usuario.nome, email: usuario.email }; localStorage.setItem('usuarioAtual', JSON.stringify(usuarioAtual)); document.getElementById('modalAutenticacao').classList.remove('mostrar'); document.body.style.overflow = ''; atualizarInterfaceParaUsuario(); atualizarInfoUsuarioNoMenu(); this.reset(); mostrarNotificacao(`Bem-vindo, ${usuario.nome}!`, 'sucesso'); } else { msg.textContent = 'E-mail ou senha incorretos!'; msg.className = 'mensagem-autenticacao erro'; } });
-            document.getElementById('formularioRegistro').addEventListener('submit', function(e) { e.preventDefault(); const nome = document.getElementById('nomeRegistro').value; const email = document.getElementById('emailRegistro').value; const senha = document.getElementById('senhaRegistro').value; const confirmar = document.getElementById('confirmarSenhaRegistro').value; const msg = document.getElementById('mensagemRegistro'); if (senha !== confirmar) { msg.textContent = 'As senhas não coincidem!'; msg.className = 'mensagem-autenticacao erro'; return; } if (senha.length < 6) { msg.textContent = 'A senha deve ter pelo menos 6 caracteres!'; msg.className = 'mensagem-autenticacao erro'; return; } if (window.usuarios.find(u => u.email === email)) { msg.textContent = 'Este e-mail já está registrado!'; msg.className = 'mensagem-autenticacao erro'; return; } window.usuarios.push({ nome, email, senha }); localStorage.setItem('usuarios', JSON.stringify(window.usuarios)); usuarioAtual = { nome, email }; localStorage.setItem('usuarioAtual', JSON.stringify(usuarioAtual)); document.getElementById('modalAutenticacao').classList.remove('mostrar'); document.body.style.overflow = ''; atualizarInterfaceParaUsuario(); atualizarInfoUsuarioNoMenu(); this.reset(); mostrarNotificacao(`Conta criada, ${nome}!`, 'sucesso'); });
+            document.getElementById('formularioLogin').addEventListener('submit', function (e) { e.preventDefault(); const email = document.getElementById('emailLogin').value; const senha = document.getElementById('senhaLogin').value; const msg = document.getElementById('mensagemLogin'); const usuario = window.usuarios.find(u => u.email === email && u.senha === senha); if (usuario) { usuarioAtual = { nome: usuario.nome, email: usuario.email }; localStorage.setItem('usuarioAtual', JSON.stringify(usuarioAtual)); document.getElementById('modalAutenticacao').classList.remove('mostrar'); document.body.style.overflow = ''; atualizarInterfaceParaUsuario(); atualizarInfoUsuarioNoMenu(); this.reset(); mostrarNotificacao(`Bem-vindo, ${usuario.nome}!`, 'sucesso'); } else { msg.textContent = 'E-mail ou senha incorretos!'; msg.className = 'mensagem-autenticacao erro'; } });
+            document.getElementById('formularioRegistro').addEventListener('submit', function (e) { e.preventDefault(); const nome = document.getElementById('nomeRegistro').value; const email = document.getElementById('emailRegistro').value; const senha = document.getElementById('senhaRegistro').value; const confirmar = document.getElementById('confirmarSenhaRegistro').value; const msg = document.getElementById('mensagemRegistro'); if (senha !== confirmar) { msg.textContent = 'As senhas não coincidem!'; msg.className = 'mensagem-autenticacao erro'; return; } if (senha.length < 6) { msg.textContent = 'A senha deve ter pelo menos 6 caracteres!'; msg.className = 'mensagem-autenticacao erro'; return; } if (window.usuarios.find(u => u.email === email)) { msg.textContent = 'Este e-mail já está registrado!'; msg.className = 'mensagem-autenticacao erro'; return; } window.usuarios.push({ nome, email, senha }); localStorage.setItem('usuarios', JSON.stringify(window.usuarios)); usuarioAtual = { nome, email }; localStorage.setItem('usuarioAtual', JSON.stringify(usuarioAtual)); document.getElementById('modalAutenticacao').classList.remove('mostrar'); document.body.style.overflow = ''; atualizarInterfaceParaUsuario(); atualizarInfoUsuarioNoMenu(); this.reset(); mostrarNotificacao(`Conta criada, ${nome}!`, 'sucesso'); });
             document.getElementById('fecharModalAutenticacao').addEventListener('click', () => { document.getElementById('modalAutenticacao').classList.remove('mostrar'); document.body.style.overflow = ''; });
-            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { document.getElementById('modalCarro').classList.remove('mostrar'); document.getElementById('modalAutenticacao').classList.remove('mostrar'); document.body.style.overflow = ''; if (menuAberto) fecharMenu(); } });
-            document.getElementById('politicaPrivacidade').addEventListener('click', function(e) { e.preventDefault(); mostrarNotificacao('Política de Privacidade: Seus dados são armazenados localmente.', 'info'); });
-            document.getElementById('termosServico').addEventListener('click', function(e) { e.preventDefault(); mostrarNotificacao('Termos de Serviço: Site para fins educacionais.', 'info'); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { document.getElementById('modalCarro').classList.remove('mostrar'); document.getElementById('modalAutenticacao').classList.remove('mostrar'); document.body.style.overflow = ''; if (menuAberto) fecharMenu(); } });
+            document.getElementById('politicaPrivacidade').addEventListener('click', function (e) { e.preventDefault(); mostrarNotificacao('Política de Privacidade: Seus dados são armazenados localmente.', 'info'); });
+            document.getElementById('termosServico').addEventListener('click', function (e) { e.preventDefault(); mostrarNotificacao('Termos de Serviço: Site para fins educacionais.', 'info'); });
         }
 
         function iniciarContadores() { animarContador('contadorCarros', carros.length, 1800); let visitantes = parseInt(localStorage.getItem('contadorVisitantes')) || 12547; localStorage.setItem('contadorVisitantes', visitantes + 1); animarContador('contadorVisitantes', visitantes + 1, 1800); const anos = carros.map(c => parseInt(c.anoFabricacao)); animarContador('contadorAnos', Math.max(...anos) - Math.min(...anos), 1800); }
@@ -1782,11 +2246,12 @@
         function mostrarNotificacao(mensagem, tipo) {
             const notif = document.createElement('div');
             notif.textContent = mensagem;
-            notif.style.cssText = `position:fixed;top:100px;right:20px;z-index:3000;padding:14px 22px;border-radius:50px;font-weight:600;font-size:0.9rem;max-width:380px;background:${tipo==='sucesso'?'#2ecc71':'var(--accent)'};color:${tipo==='sucesso'?'#fff':'#0a0a0f'};box-shadow:0 8px 28px rgba(0,0,0,0.4);animation:slideInRight 0.4s cubic-bezier(0.25,0.8,0.25,1.2);font-family:var(--font-primary);`;
+            notif.style.cssText = `position:fixed;top:100px;right:20px;z-index:3000;padding:14px 22px;border-radius:50px;font-weight:600;font-size:0.9rem;max-width:380px;background:${tipo === 'sucesso' ? '#2ecc71' : 'var(--accent)'};color:${tipo === 'sucesso' ? '#fff' : '#0a0a0f'};box-shadow:0 8px 28px rgba(0,0,0,0.4);animation:slideInRight 0.4s cubic-bezier(0.25,0.8,0.25,1.2);font-family:var(--font-primary);`;
             document.body.appendChild(notif);
             setTimeout(() => { notif.style.animation = 'slideOutRight 0.35s ease forwards'; setTimeout(() => notif.remove(), 350); }, 3500);
             if (!document.getElementById('estiloNotif')) { const s = document.createElement('style'); s.id = 'estiloNotif'; s.textContent = `@keyframes slideInRight{from{transform:translateX(120%);opacity:0}to{transform:translateX(0);opacity:1}}@keyframes slideOutRight{from{transform:translateX(0);opacity:1}to{transform:translateX(120%);opacity:0}}`; document.head.appendChild(s); }
         }
     </script>
 </body>
+
 </html>
